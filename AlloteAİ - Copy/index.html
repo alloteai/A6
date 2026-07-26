@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Allote AI</title>
+<meta name="description" content="Allote AI — sürətli, səmimi süni intellekt söhbət köməkçisi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Kod bloklarında peşəkar sintaksis rəngləməsi üçün (VS Code görünüşlü tema) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<style>
+/* =========================================================
+   ALLOTE AI — STYLE
+   4 tema: dark (default), light, aurora (mavi-çəhrayı), soft (çəhrayı-lavanda)
+   ========================================================= */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+
+:root{
+  --font-display: 'Space Grotesk', ui-sans-serif, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, sans-serif;
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --header-h: 76px;
+  --composer-h: 92px;
+
+  --ease: cubic-bezier(.22,.9,.35,1);
+}
+
+/* ---------- THEME: DARK (default) ---------- */
+:root,
+[data-theme="dark"]{
+  --bg: #0a0c13;
+  --bg-2: #10131d;
+  --surface: #141826;
+  --surface-2: #1b2032;
+  --border: #262c40;
+  --text: #eceef5;
+  --text-dim: #8a90a6;
+  --accent: #7c6cff;
+  --accent-2: #4fd1c5;
+  --accent-soft: rgba(124,108,255,.14);
+  --user-bubble: linear-gradient(135deg,#6f5bff,#8b6bff);
+  --user-text: #ffffff;
+  --ai-bubble: var(--surface-2);
+  --danger: #ff5c7c;
+  --shadow: 0 20px 60px -20px rgba(0,0,0,.6);
+}
+
+/* ---------- THEME: LIGHT ---------- */
+[data-theme="light"]{
+  --bg: #f3f4fa;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef0f8;
+  --border: #e2e4f1;
+  --text: #1b1e2b;
+  --text-dim: #6b7086;
+  --accent: #4c5fff;
+  --accent-2: #16a394;
+  --accent-soft: rgba(76,95,255,.10);
+  --user-bubble: linear-gradient(135deg,#4c5fff,#6a7bff);
+  --user-text: #ffffff;
+  --ai-bubble: #eef0f8;
+  --danger: #e0355f;
+  --shadow: 0 20px 50px -24px rgba(30,34,70,.25);
+}
+
+/* ---------- THEME: AURORA (blue-pink) ---------- */
+[data-theme="aurora"]{
+  --bg: #0d0e2a;
+  --bg-2: #150f3a;
+  --surface: rgba(255,255,255,.05);
+  --surface-2: rgba(255,255,255,.09);
+  --border: rgba(255,255,255,.12);
+  --text: #f4f1ff;
+  --text-dim: #b4aee0;
+  --accent: #4fa9fe;
+  --accent-2: #ff5ca8;
+  --accent-soft: rgba(255,92,168,.14);
+  --user-bubble: linear-gradient(135deg,#4fa9fe,#ff5ca8);
+  --user-text: #ffffff;
+  --ai-bubble: rgba(255,255,255,.07);
+  --danger: #ff5c7c;
+  --shadow: 0 20px 60px -18px rgba(79,169,254,.25);
+}
+
+/* ---------- THEME: SOFT (pink+lavender) ---------- */
+[data-theme="soft"]{
+  --bg: #fdf3f8;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fbe4f0;
+  --border: #f2d6e8;
+  --text: #3a2740;
+  --text-dim: #8d7592;
+  --accent: #ef8fc0;
+  --accent-2: #c9a6ff;
+  --accent-soft: rgba(239,143,192,.14);
+  --user-bubble: linear-gradient(135deg,#ef8fc0,#c9a6ff);
+  --user-text: #ffffff;
+  --ai-bubble: #fbe4f0;
+  --danger: #e0355f;
+  --shadow: 0 20px 50px -24px rgba(201,120,190,.28);
+}
+
+/* ---------- THEME: CYBER NEON (futuristic cyberpunk) ---------- */
+[data-theme="cyber"]{
+  --bg: #05070a;
+  --bg-2: #090c11;
+  --surface: #0c1017;
+  --surface-2: #11161f;
+  --border: rgba(0,245,255,.16);
+  --text: #e9f8ff;
+  --text-dim: #7f92a3;
+  --accent: #00f5ff;
+  --accent-2: #ff7a00;
+  --accent-soft: rgba(0,245,255,.16);
+  --user-bubble: linear-gradient(135deg,#ff7a00,#00c2ff);
+  --user-text: #ffffff;
+  --ai-bubble: #0f151d;
+  --danger: #ff4d5e;
+  --shadow: 0 20px 60px -20px rgba(0,0,0,.75), 0 0 46px -14px rgba(0,245,255,.3);
+}
+
+/* ---------- THEME: SOLAR HORIZON (warm sunrise) ---------- */
+[data-theme="solar"]{
+  --bg: #170f08;
+  --bg-2: #1d130a;
+  --surface: #201509;
+  --surface-2: #2a1c0e;
+  --border: rgba(255,183,94,.18);
+  --text: #fff6ea;
+  --text-dim: #c8a97e;
+  --accent: #ff9142;
+  --accent-2: #2ecc91;
+  --accent-soft: rgba(255,145,66,.15);
+  --user-bubble: linear-gradient(135deg,#ffb04d,#e8602a);
+  --user-text: #1a0f04;
+  --ai-bubble: #241708;
+  --danger: #ff5a5a;
+  --shadow: 0 20px 60px -20px rgba(0,0,0,.6), 0 0 46px -14px rgba(255,180,80,.25);
+}
+
+body{
+  margin:0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow:hidden;
+  transition: background .45s var(--ease), color .45s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- ambient background (living, animated per theme) ---------- */
+.bg-fx{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-size: 200% 200%;
+  transition: background .5s var(--ease);
+}
+[data-theme="dark"] .bg-fx,
+:root .bg-fx{
+  background:
+    radial-gradient(48vw 48vw at 12% -6%, var(--accent-soft), transparent 60%),
+    radial-gradient(40vw 40vw at 108% 8%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
+    var(--bg);
+  background-size: 220% 220%;
+  animation: bgFlowDark 17s ease-in-out infinite;
+}
+[data-theme="light"] .bg-fx{
+  background:
+    radial-gradient(45vw 45vw at 10% -5%, var(--accent-soft), transparent 60%),
+    radial-gradient(38vw 38vw at 105% 10%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 60%),
+    var(--bg);
+  background-size: 200% 200%;
+  animation: bgFlowLight 22s ease-in-out infinite;
+}
+[data-theme="aurora"] .bg-fx{
+  background:
+    radial-gradient(55vw 55vw at 10% -10%, rgba(79,169,254,.34), transparent 60%),
+    radial-gradient(50vw 50vw at 100% 0%, rgba(255,92,168,.32), transparent 60%),
+    radial-gradient(60vw 60vw at 50% 120%, rgba(124,108,255,.24), transparent 60%),
+    linear-gradient(180deg, #0d0e2a, #150f3a);
+  background-size: 240% 240%;
+  animation: bgFlowAurora 13s ease-in-out infinite;
+  filter: saturate(1.2);
+}
+[data-theme="soft"] .bg-fx{
+  background:
+    radial-gradient(46vw 46vw at 10% -6%, var(--accent-soft), transparent 60%),
+    radial-gradient(40vw 40vw at 108% 10%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 60%),
+    var(--bg);
+  background-size: 210% 210%;
+  animation: bgFlowSoft 20s ease-in-out infinite;
+}
+[data-theme="cyber"] .bg-fx{
+  background:
+    radial-gradient(52vw 52vw at 8% -8%, rgba(0,245,255,.22), transparent 60%),
+    radial-gradient(46vw 46vw at 104% 4%, rgba(255,122,0,.18), transparent 60%),
+    radial-gradient(60vw 60vw at 50% 118%, rgba(0,120,160,.16), transparent 60%),
+    var(--bg);
+  background-size: 230% 230%;
+  animation: bgFlowCyber 15s ease-in-out infinite;
+  filter: saturate(1.15);
+}
+[data-theme="solar"] .bg-fx{
+  background:
+    radial-gradient(50vw 50vw at 10% -8%, rgba(255,178,77,.24), transparent 60%),
+    radial-gradient(44vw 44vw at 104% 6%, rgba(46,204,145,.14), transparent 60%),
+    radial-gradient(58vw 58vw at 50% 116%, rgba(232,96,42,.18), transparent 60%),
+    var(--bg);
+  background-size: 220% 220%;
+  animation: bgFlowSolar 19s ease-in-out infinite;
+}
+
+@keyframes bgFlowDark{
+  0%, 100%{ background-position: 0% 0%, 100% 0%, 0 0; }
+  50%{ background-position: 18% 12%, 82% 14%, 0 0; }
+}
+@keyframes bgFlowLight{
+  0%, 100%{ background-position: 0% 0%, 100% 0%, 0 0; }
+  50%{ background-position: 10% 8%, 90% 10%, 0 0; }
+}
+@keyframes bgFlowAurora{
+  0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  50%{ background-position: 22% 16%, 78% 18%, 42% 82%, 0 0; }
+  100%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+}
+@keyframes bgFlowSoft{
+  0%, 100%{ background-position: 0% 0%, 100% 0%, 0 0; }
+  50%{ background-position: 14% 10%, 86% 12%, 0 0; }
+}
+@keyframes bgFlowCyber{
+  0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  50%{ background-position: 20% 14%, 80% 16%, 45% 84%, 0 0; }
+  100%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+}
+@keyframes bgFlowSolar{
+  0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  50%{ background-position: 16% 10%, 84% 12%, 48% 88%, 0 0; }
+  100%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+}
+
+
+/* ---------- APP SHELL ---------- */
+.app{
+  position:relative; z-index:1;
+  height:100dvh;
+  width:100vw;
+  display:flex;
+  flex-direction:row;
+  overflow:hidden;
+}
+.main{
+  flex:1 1 auto;
+  min-width:0;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:280px;
+  flex:0 0 auto;
+  overflow:hidden;
+  border-right:1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(14px);
+  transition: width .3s var(--ease), transform .3s var(--ease), border-color .3s var(--ease);
+  z-index:30;
+}
+.sidebar.is-collapsed{
+  width:0;
+  border-right-color: transparent;
+}
+.sidebar__inner{
+  width:280px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  padding: 16px 14px;
+}
+.sidebar__header{ margin-bottom:12px; display:flex; flex-direction:column; }
+.new-chat-btn{
+  width:100%;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 14px;
+  border-radius: var(--radius-sm);
+  border:1px solid var(--border);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#fff;
+  font-family: var(--font-body);
+  font-size:14px; font-weight:600;
+  cursor:pointer;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.new-chat-btn svg{ width:16px; height:16px; }
+a.new-chat-btn{ text-decoration:none; box-sizing:border-box; }
+.new-chat-btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* ---------- SIDEBAR MARKET BUTONU (Neon, temaya uyğun) ---------- */
+.sidebar-market-btn{
+  margin-top: 8px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent) 20%, var(--surface)),
+    color-mix(in srgb, var(--accent-2) 20%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--accent-2) 55%, var(--border));
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .3px;
+  animation: marketNeonPulse 2.6s ease-in-out infinite;
+}
+.sidebar-market-btn svg{ color: var(--accent-2); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent-2) 70%, transparent)); }
+.sidebar-market-btn:hover{
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-2) 60%, transparent) inset,
+    0 0 22px -2px color-mix(in srgb, var(--accent-2) 90%, transparent),
+    0 0 42px -6px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+@keyframes marketNeonPulse{
+  0%, 100%{
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent-2) 35%, transparent) inset,
+      0 0 12px -2px color-mix(in srgb, var(--accent-2) 60%, transparent),
+      0 0 24px -6px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  50%{
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent-2) 55%, transparent) inset,
+      0 0 18px -1px color-mix(in srgb, var(--accent-2) 85%, transparent),
+      0 0 34px -4px color-mix(in srgb, var(--accent) 75%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .sidebar-market-btn{ animation: none; }
+}
+
+.sidebar__list{
+  flex:1 1 auto;
+  overflow-y:auto;
+  display:flex; flex-direction:column; gap:4px;
+  margin-top:6px;
+}
+.sidebar__empty{
+  color: var(--text-dim);
+  font-size:13px;
+  text-align:center;
+  margin-top:24px;
+}
+.conv-item{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor:pointer;
+  color: var(--text-dim);
+  transition: background .18s var(--ease), color .18s var(--ease);
+}
+.conv-item:hover{ background: var(--surface-2); color: var(--text); }
+.conv-item.is-active{
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight:600;
+}
+.conv-item__title{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:13.5px;
+  flex:1;
+}
+.conv-item__delete{
+  flex:0 0 auto;
+  width:26px; height:26px;
+  border:none; background:transparent;
+  color: var(--text-dim);
+  border-radius:8px;
+  display:grid; place-items:center;
+  opacity:0;
+  transition: opacity .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
+}
+.conv-item__delete svg{ width:14px; height:14px; }
+.conv-item:hover .conv-item__delete{ opacity:1; }
+.conv-item__delete:hover{ color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+
+.sidebar__footer{
+  flex:0 0 auto;
+  display:flex; align-items:center; gap:10px;
+  padding-top:14px;
+  margin-top:10px;
+  border-top:1px solid var(--border);
+  color: var(--text-dim);
+  font-size:13px;
+}
+.sidebar__footer em{
+  font-style:normal;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.sidebar-overlay{
+  position:fixed; inset:0;
+  background:rgba(4,5,12,.55);
+  z-index:25;
+  opacity:0; pointer-events:none;
+  transition: opacity .25s var(--ease);
+}
+.sidebar-overlay.is-open{ opacity:1; pointer-events:auto; }
+
+@media (max-width: 900px){
+  .sidebar{
+    position:fixed; top:0; left:0; height:100%;
+    width:280px;
+    transform: translateX(-100%);
+    box-shadow: 24px 0 60px -20px rgba(0,0,0,.5);
+  }
+  .sidebar:not(.is-collapsed){ transform: translateX(0); }
+}
+
+/* ---------- SETTINGS MODAL ---------- */
+.modal-overlay{
+  position:fixed; inset:0; z-index:60;
+  background:rgba(4,5,12,.6);
+  backdrop-filter: blur(4px);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  opacity:0; pointer-events:none;
+  transition: opacity .22s var(--ease);
+}
+.modal-overlay.is-open{ opacity:1; pointer-events:auto; }
+
+/* ---------- HESAB MƏCBURİ GİRİŞ KİLİDİ ---------- */
+/* Hesab yaradılmayıbsa (və ya çıxış edilibsə) bütün səhifə "inert" olur,
+   yalnız #authOverlay aktivdir — heç bir düymə/mesaj sahəsi işləmir. */
+html.auth-locked, body.auth-locked{ overflow:hidden; }
+body.auth-locked > *:not(#authOverlay):not(#introOverlay){
+  pointer-events:none !important;
+  user-select:none !important;
+  filter: blur(3px) saturate(.7);
+}
+#authOverlay.auth-overlay--forced{ z-index:9999; }
+#authOverlay.auth-overlay--forced .modal__header #closeAuth{ display:none; }
+.modal{
+  width:100%; max-width:440px;
+  max-height:86vh;
+  overflow-y:auto;
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transform: translateY(8px) scale(.98);
+  transition: transform .22s var(--ease);
+}
+.modal-overlay.is-open .modal{ transform: translateY(0) scale(1); }
+.modal__header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 20px;
+  border-bottom:1px solid var(--border);
+}
+.modal__header h3{ margin:0; font-family: var(--font-display); font-size:17px; }
+.modal__body{ padding: 18px 20px 22px; }
+.modal__body h4{ margin: 0 0 10px; font-size:13px; color: var(--text-dim); text-transform:uppercase; letter-spacing:.04em; }
+.modal__divider{ border:none; border-top:1px solid var(--border); margin:20px 0; }
+
+.settings-section__head{
+  display:flex; align-items:center; gap:8px;
+  margin-bottom:10px;
+}
+.settings-section__head svg{
+  width:15px; height:15px; flex:0 0 auto;
+  color: var(--accent);
+}
+.settings-section__head h4{ margin:0; }
+
+/* ---------- AYARLAR > ALƏTLƏR (navbar sıxlaşmasın deyə bütün alətlər buraya köçürülüb) ---------- */
+.settings-tools__heading{ display:flex; }
+.settings-tools{ display:grid; }
+.settings-tools__divider{ display:block; }
+
+.settings-tools{
+  grid-template-columns: repeat(2, 1fr);
+  gap:10px;
+  margin-top:6px;
+}
+.settings-tools__btn{
+  display:flex; align-items:center; gap:8px;
+  padding:11px 12px;
+  border-radius: var(--radius-sm);
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:12.5px; font-weight:600;
+  text-align:left;
+  cursor:pointer;
+  transition: all .2s var(--ease);
+}
+.settings-tools__btn svg{ width:16px; height:16px; flex:0 0 auto; color: var(--text-dim); }
+.settings-tools__btn:hover{
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+}
+.settings-tools__btn:hover svg{ color: var(--accent); }
+.settings-tools__btn.is-active{
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+.settings-tools__btn.is-active svg{ color: var(--accent); }
+.settings-tools__btn:not(.is-active) #soundWaveIcon{ opacity:.35; }
+
+@media (max-width: 640px){
+  .settings-tools{ grid-template-columns: 1fr; }
+}
+
+.theme-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+}
+.theme-card{
+  position:relative;
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+  padding:10px;
+  border-radius: var(--radius-sm);
+  border:1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor:pointer;
+  text-align:left;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.theme-card:hover{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.theme-card:focus-visible{
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.theme-card.is-active{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  animation: themeCardGlow 2.6s ease-in-out infinite alternate;
+}
+@keyframes themeCardGlow{
+  from{ box-shadow: 0 0 0 3px var(--accent-soft); }
+  to{ box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px -4px var(--accent); }
+}
+.theme-card__preview{
+  position:relative;
+  width:100%; height:44px;
+  border-radius:9px;
+  background-size:200% 200%;
+  overflow:hidden;
+}
+.theme-card__check{
+  position:absolute; top:6px; right:6px;
+  width:18px; height:18px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%;
+  background: var(--accent);
+  color:#fff;
+  opacity:0; transform: scale(.4);
+  transition: opacity .22s var(--ease), transform .28s var(--ease);
+}
+.theme-card__check svg{ width:11px; height:11px; }
+.theme-card.is-active .theme-card__check{ opacity:1; transform: scale(1); }
+.theme-card__label{ font-size:12.5px; color: var(--text-dim); }
+.theme-card.is-active .theme-card__label{ color: var(--text); font-weight:600; }
+.theme-card__desc{
+  font-size:10.5px; line-height:1.35;
+  color: var(--text-dim);
+  opacity:.75;
+}
+
+.theme-preview--dark{
+  background:
+    radial-gradient(circle at 20% 25%, #7c6cff, transparent 60%),
+    radial-gradient(circle at 80% 30%, #4fd1c5, transparent 60%),
+    #0a0c13;
+  animation: bgFlowDark 6s ease-in-out infinite;
+}
+.theme-preview--light{
+  background:
+    radial-gradient(circle at 20% 25%, rgba(76,95,255,.55), transparent 60%),
+    radial-gradient(circle at 80% 30%, rgba(22,163,148,.5), transparent 60%),
+    #f3f4fa;
+  animation: bgFlowLight 7s ease-in-out infinite;
+}
+.theme-preview--aurora{
+  background:
+    radial-gradient(circle at 20% 25%, #4fa9fe, transparent 60%),
+    radial-gradient(circle at 80% 30%, #ff5ca8, transparent 60%),
+    #0d0e2a;
+  animation: bgFlowAurora 5s ease-in-out infinite;
+}
+.theme-preview--soft{
+  background:
+    radial-gradient(circle at 20% 25%, #ef8fc0, transparent 60%),
+    radial-gradient(circle at 80% 30%, #c9a6ff, transparent 60%),
+    #fdf3f8;
+  animation: bgFlowSoft 6s ease-in-out infinite;
+}
+.theme-preview--cyber{
+  background:
+    radial-gradient(circle at 20% 25%, #00f5ff, transparent 60%),
+    radial-gradient(circle at 80% 30%, #ff7a00, transparent 60%),
+    #05070a;
+  animation: bgFlowCyber 5s ease-in-out infinite;
+  box-shadow: inset 0 0 0 1px rgba(0,245,255,.25);
+}
+.theme-preview--solar{
+  background:
+    radial-gradient(circle at 20% 25%, #ffb04d, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2ecc91, transparent 60%),
+    #170f08;
+  animation: bgFlowSolar 6s ease-in-out infinite;
+}
+
+@media (max-width: 640px){
+  .theme-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+.danger-btn{
+  width:100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border:1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-family: var(--font-body);
+  font-size:14px; font-weight:600;
+  cursor:pointer;
+  transition: background .2s var(--ease);
+}
+.danger-btn:hover{ background: color-mix(in srgb, var(--danger) 18%, transparent); }
+
+/* ==========================================================
+   MEMORY ENGINE — TOAST + DASHBOARD
+   ========================================================== */
+
+.memory-toast{
+  position:fixed;
+  left:50%; bottom:28px;
+  transform: translate(-50%, 14px);
+  z-index:80;
+  padding: 10px 18px;
+  border-radius:999px;
+  background: var(--surface);
+  border:1px solid var(--border);
+  color: var(--text);
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow: var(--shadow);
+  opacity:0; pointer-events:none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.memory-toast.is-show{ opacity:1; transform: translate(-50%, 0); }
+
+.memory-modal{
+  max-width: 960px;
+  width:100%;
+}
+.mem-header__title{ display:flex; align-items:center; gap:10px; color: var(--accent); }
+.mem-header__title h3{ color: var(--text); }
+
+.mem-stats{
+  display:flex; gap:10px;
+  padding: 14px 20px 0;
+  flex-wrap:wrap;
+}
+.mem-stat{
+  flex:1 1 100px;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:12px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border:1px solid var(--border);
+}
+.mem-stat__num{ font-family: var(--font-display); font-size:20px; font-weight:700; color: var(--accent); }
+.mem-stat__label{ font-size:11.5px; color: var(--text-dim); }
+
+.mem-toolbar{
+  display:flex; align-items:center; gap:10px;
+  padding: 14px 20px 0;
+  flex-wrap:wrap;
+}
+.mem-search{
+  flex:1 1 200px;
+  display:flex; align-items:center; gap:8px;
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.mem-search:focus-within{ border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mem-search svg{ width:16px; height:16px; color: var(--text-dim); flex:0 0 auto; }
+.mem-search input{
+  flex:1; border:none; outline:none; background:transparent;
+  color: var(--text); font-family: var(--font-body); font-size:13.5px;
+}
+.mem-search input::placeholder{ color: var(--text-dim); }
+
+.mem-select{
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:13px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  cursor:pointer;
+}
+
+.mem-view-toggle{
+  display:flex; gap:4px;
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding:3px;
+}
+.mem-view-btn{
+  width:32px; height:32px;
+  border:none; background:transparent;
+  color: var(--text-dim);
+  border-radius:8px;
+  display:grid; place-items:center;
+  cursor:pointer;
+  transition: all .18s var(--ease);
+}
+.mem-view-btn svg{ width:15px; height:15px; }
+.mem-view-btn.is-active{ background: var(--accent-soft); color: var(--accent); }
+
+.mem-chips{
+  display:flex; gap:8px; flex-wrap:wrap;
+  padding: 14px 20px 0;
+}
+.mem-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1.4px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  padding: 7px 12px;
+  border-radius:999px;
+  font-size:12.5px; font-weight:600;
+  cursor:pointer;
+  transition: all .18s var(--ease);
+}
+.mem-chip svg{ width:13px; height:13px; color: var(--cat-color, currentColor); }
+.mem-chip em{ font-style:normal; opacity:.65; }
+.mem-chip:hover{ transform: translateY(-1px); }
+.mem-chip.is-active{
+  border-color: var(--cat-color, var(--accent));
+  color: var(--text);
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--surface-2));
+}
+
+.mem-body{
+  padding: 16px 20px 4px;
+  min-height:180px;
+  max-height: 46vh;
+  overflow-y:auto;
+}
+.mem-body--grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:12px;
+  align-content:start;
+}
+
+.mem-card{
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display:flex; flex-direction:column; gap:9px;
+  border-top: 2.5px solid var(--cat-color, var(--border));
+  animation: msg-in .3s var(--ease) both;
+}
+.mem-card__top{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.mem-badge{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:700;
+  color: var(--cat-color);
+  background: color-mix(in srgb, var(--cat-color) 14%, transparent);
+  padding: 4px 9px;
+  border-radius:999px;
+  text-transform:uppercase; letter-spacing:.03em;
+}
+.mem-badge svg{ width:11px; height:11px; }
+.mem-badge--sm{ font-size:10px; padding:3px 7px; }
+
+.mem-card__actions{ display:flex; gap:2px; }
+.mem-icon-btn{
+  width:26px; height:26px;
+  border:none; background:transparent;
+  color: var(--text-dim);
+  border-radius:7px;
+  display:grid; place-items:center;
+  cursor:pointer;
+  transition: all .15s var(--ease);
+}
+.mem-icon-btn svg{ width:13.5px; height:13.5px; }
+.mem-icon-btn:hover{ background: var(--surface); color: var(--text); }
+.mem-icon-btn.is-active{ color: #ffb020; }
+.mem-icon-btn--danger:hover{ color: var(--danger); }
+
+.mem-card__content{
+  margin:0; font-size:13.5px; line-height:1.5; color: var(--text);
+}
+.mem-card__edit-input{
+  width:100%; min-height:64px; resize:vertical;
+  border:1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius:8px;
+  padding:8px 10px;
+  font-family: var(--font-body);
+  font-size:13.5px;
+}
+.mem-card__edit-actions{ display:flex; gap:8px; }
+
+.mem-card__bars{ display:flex; flex-direction:column; gap:5px; }
+.mem-bar{ display:flex; align-items:center; gap:8px; }
+.mem-bar__label{ font-size:10.5px; color: var(--text-dim); flex:0 0 50px; }
+.mem-bar__track{
+  flex:1; height:5px; border-radius:99px;
+  background: var(--surface);
+  overflow:hidden;
+}
+.mem-bar__fill{
+  height:100%; border-radius:99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.mem-bar__fill--alt{ background: linear-gradient(90deg, var(--cat-color, var(--accent-2)), var(--accent-2)); }
+
+.mem-tags{ display:flex; flex-wrap:wrap; gap:5px; }
+.mem-tag{
+  font-size:10.5px; color: var(--text-dim);
+  background: var(--surface);
+  border:1px solid var(--border);
+  padding:2px 7px; border-radius:6px;
+}
+
+.mem-card__meta{
+  display:flex; flex-wrap:wrap; gap:10px;
+  font-size:10.5px; color: var(--text-dim);
+  padding-top:6px;
+  border-top: 1px dashed var(--border);
+}
+.mem-card__conn{ color: var(--cat-color); font-weight:600; }
+
+.mem-mini-btn{
+  border:1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size:12.5px; font-weight:700;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor:pointer;
+  transition: all .18s var(--ease);
+}
+.mem-mini-btn:hover{ transform: translateY(-1px); }
+.mem-mini-btn--ghost{ background: var(--surface-2); color: var(--text-dim); }
+.mem-mini-btn--danger{ background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--border)); }
+
+.mem-empty{
+  grid-column: 1 / -1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; text-align:center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+}
+.mem-empty svg{ color: var(--text-dim); opacity:.6; }
+.mem-empty p{ margin:0; font-size:13.5px; max-width:320px; line-height:1.6; }
+
+/* timeline view */
+.mem-body--timeline{ display:block; }
+.mem-timeline__day{
+  font-size:12px; font-weight:700; color: var(--text-dim);
+  text-transform:uppercase; letter-spacing:.04em;
+  margin: 16px 0 10px;
+}
+.mem-timeline__day:first-child{ margin-top:0; }
+.mem-timeline__item{
+  display:flex; gap:12px;
+  padding-bottom:16px;
+  position:relative;
+}
+.mem-timeline__item::before{
+  content:"";
+  position:absolute; left:4.5px; top:14px; bottom:0;
+  width:1.5px;
+  background: var(--border);
+}
+.mem-timeline__item:last-child::before{ display:none; }
+.mem-timeline__dot{
+  flex:0 0 auto;
+  width:10px; height:10px; border-radius:50%;
+  background: var(--cat-color, var(--accent));
+  margin-top:5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--accent)) 20%, transparent);
+}
+.mem-timeline__body{ flex:1; display:flex; flex-direction:column; gap:5px; }
+.mem-timeline__body p{ margin:0; font-size:13.5px; color: var(--text); line-height:1.5; }
+.mem-timeline__time{ font-size:10.5px; color: var(--text-dim); }
+
+.mem-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap;
+  padding: 16px 20px 20px;
+  border-top:1px solid var(--border);
+  margin-top:10px;
+}
+.mem-footer__right{ display:flex; gap:8px; flex-wrap:wrap; }
+
+.mem-body::-webkit-scrollbar{ width:8px; }
+.mem-body::-webkit-scrollbar-thumb{ background: var(--border); border-radius:99px; }
+.mem-body::-webkit-scrollbar-track{ background:transparent; }
+
+@media (max-width: 640px){
+  .memory-modal{ max-width:100%; }
+  .mem-body{ max-height:52vh; }
+  .mem-body--grid{ grid-template-columns:1fr; }
+  .mem-stats{ padding:12px 14px 0; }
+  .mem-toolbar, .mem-chips, .mem-body, .mem-footer{ padding-left:14px; padding-right:14px; }
+}
+
+/* ---------- SIDEBAR ACCOUNT BAR ---------- */
+.sidebar__account{ padding: 4px 0 0; }
+.acct-bar{
+  width:100%;
+  display:flex; align-items:center; gap:10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  cursor:pointer;
+  font-family: var(--font-body);
+  text-align:left;
+  transition: all .18s var(--ease);
+}
+.acct-bar--guest:hover{ border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); transform: translateY(-1px); }
+.acct-bar__avatar{
+  flex:0 0 auto;
+  width:32px; height:32px;
+  border-radius:50%;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#fff;
+  font-weight:700;
+  font-size:13px;
+}
+.acct-bar__avatar--ghost{ background: var(--surface); color: var(--text-dim); }
+.acct-bar__avatar--ghost svg{ width:16px; height:16px; }
+.acct-bar__info{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.acct-bar__name{ font-size:13px; font-weight:700; color: var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.acct-bar__tag{ font-size:11px; color: var(--text-dim); }
+.acct-bar__btn{
+  flex:0 0 auto;
+  width:28px; height:28px;
+  border:none; background:transparent;
+  color: var(--text-dim);
+  border-radius:8px;
+  display:grid; place-items:center;
+  cursor:pointer;
+  transition: all .15s var(--ease);
+}
+.acct-bar__btn:hover{ color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.acct-bar__btn svg{ width:14px; height:14px; }
+
+/* ---------- SETTINGS: HINT TEXT ---------- */
+.modal__hint{ font-size:12.5px; color: var(--text-dim); margin: 0 0 12px; line-height:1.55; }
+
+/* ---------- AUTH MODAL ---------- */
+.auth-modal{ max-width:380px; }
+.auth-tabs{
+  display:flex; gap:6px;
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding:4px;
+  margin-bottom:16px;
+}
+.auth-tab{
+  flex:1;
+  border:none; background:transparent;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size:13px; font-weight:700;
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition: all .18s var(--ease);
+}
+.auth-tab.is-active{ background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+.auth-form{ display:flex; flex-direction:column; gap:12px; }
+.auth-label{ display:flex; flex-direction:column; gap:6px; font-size:12.5px; color: var(--text-dim); font-weight:600; }
+.auth-input{
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  outline:none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.auth-input:focus{ border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 0 0 3px var(--accent-soft); }
+.auth-error{ min-height:16px; margin:0; font-size:12.5px; color: var(--danger); }
+.auth-submit{ width:100%; }
+.auth-guest{ width:100%; margin-top:10px; }
+.auth-note{ font-size:11px; color: var(--text-dim); text-align:center; margin: 12px 0 0; line-height:1.5; }
+
+/* ---------- HEADER ---------- */
+.topbar{
+  height: var(--header-h);
+  flex: 0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(14px);
+  /* öz stacking-context-i: içindəki bildiriş paneli həmişə söhbət
+     mesajlarının üstündə qalsın (bax: .notif-panel qeydi) */
+  position:relative;
+  z-index:50;
+}
+
+.brand{ display:flex; align-items:center; gap:14px; min-width:0; }
+
+.brand__text h1{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  margin:0;
+  letter-spacing:.2px;
+}
+.brand__text h1 em{
+  font-style:normal;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.status{
+  margin:2px 0 0; font-size:12.5px; color:var(--text-dim);
+  display:flex; align-items:center; gap:6px;
+}
+.status__dot{
+  width:7px;height:7px;border-radius:50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent);
+  animation: pulse-dot 2.2s infinite;
+}
+@keyframes pulse-dot{
+  0%{ box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent); }
+  70%{ box-shadow: 0 0 0 7px transparent; }
+  100%{ box-shadow: 0 0 0 0 transparent; }
+}
+
+.topbar__actions{ display:flex; align-items:center; gap:10px; }
+
+/* ---------- PLAN BADGE (aktiv Kod Paketi göstəricisi — həmişə navbarda) ---------- */
+.plan-badge{
+  --plan-color: #8a90a6;
+  display:flex; align-items:center; gap:8px;
+  height:38px;
+  padding:0 12px;
+  border-radius: var(--radius-sm);
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:12.5px; font-weight:600;
+  cursor:pointer;
+  transition: all .2s var(--ease);
+  flex:0 1 auto;
+  min-width:0;
+}
+.plan-badge:hover{
+  border-color: color-mix(in srgb, var(--plan-color) 55%, var(--border));
+  color: var(--plan-color);
+  transform: translateY(-1px);
+}
+.plan-badge__dot{
+  width:8px; height:8px; border-radius:50%; flex:0 0 auto;
+  background: var(--plan-color);
+  box-shadow: 0 0 8px var(--plan-color);
+}
+.plan-badge__text{
+  white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+  max-width:150px;
+}
+
+.icon-btn{
+  width:38px; height:38px; border-radius: var(--radius-sm);
+  display:grid; place-items:center;
+  border:1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  cursor:pointer;
+  transition: all .2s var(--ease);
+}
+.icon-btn svg{ width:17px; height:17px; }
+.icon-btn:hover{ color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+
+/* Navbar sıxlaşmasın deyə ikincil alətlər (dev rejim, favoritlər, kod paketləri,
+   yaddaş, təmizləmə) burada gizlədilib — eyni funksiyalar indi Ayarlar > "Alətlər"
+   bölməsindən (settings-tools) idarə olunur. */
+.icon-btn--tool{ display:none; }
+
+/* ---------- BİLDİRİŞ ÇUBUĞU (zəng + panel) ---------- */
+.notif-wrap{ position:relative; }
+.notif-bell{ position:relative; }
+.notif-bell.is-shaking{ animation: notif-wiggle .6s ease; }
+@keyframes notif-wiggle{
+  0%{ transform: rotate(0deg); }
+  15%{ transform: rotate(-14deg); }
+  30%{ transform: rotate(11deg); }
+  45%{ transform: rotate(-8deg); }
+  60%{ transform: rotate(5deg); }
+  75%{ transform: rotate(-3deg); }
+  100%{ transform: rotate(0deg); }
+}
+.notif-bell__badge{
+  position:absolute;
+  top:-5px; right:-5px;
+  min-width:17px; height:17px;
+  padding:0 4px;
+  border-radius:99px;
+  background: var(--danger);
+  color:#fff;
+  font-size:10.5px; font-weight:700;
+  line-height:17px; text-align:center;
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events:none;
+}
+.notif-panel{
+  position:absolute;
+  top: calc(100% + 10px);
+  right:0;
+  width:320px;
+  max-width: calc(100vw - 24px);
+  max-height:70vh;
+  display:flex; flex-direction:column;
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  opacity:0; transform: translateY(-8px) scale(.97);
+  pointer-events:none;
+  transition: opacity .16s var(--ease), transform .16s var(--ease);
+  z-index:400;
+  overflow:hidden;
+}
+.notif-wrap.is-open .notif-panel{
+  opacity:1; transform: translateY(0) scale(1);
+  pointer-events:auto;
+}
+.notif-panel__header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  flex:0 0 auto;
+}
+.notif-panel__header h4{ margin:0; font-size:14px; font-weight:700; }
+.notif-panel__clear{
+  background:none; border:none; cursor:pointer;
+  color: var(--text-dim); font-size:11.5px; font-weight:600;
+  font-family: var(--font-body);
+  padding:0;
+}
+.notif-panel__clear:hover{ color: var(--danger); }
+.notif-panel__list{ overflow-y:auto; flex:1 1 auto; }
+.notif-item{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  font-size:12.8px; line-height:1.45;
+}
+.notif-item:last-child{ border-bottom:none; }
+.notif-item--unread{ background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.notif-item__msg{ color: var(--text); }
+.notif-item__msg strong{ color: var(--accent-2); }
+.ver-notif-list{ margin-top:5px; display:flex; flex-direction:column; gap:2px; }
+.ver-notif-list div{ font-size:12px; color: var(--text-dim); }
+.notif-item__time{ margin-top:3px; font-size:11px; color: var(--text-dim); }
+.notif-panel__empty{
+  margin:0; padding:26px 14px; text-align:center;
+  font-size:12.5px; color: var(--text-dim);
+}
+.notif-panel__list:empty ~ .notif-panel__empty{ display:block; }
+@media (max-width: 640px){
+  .notif-panel{ width:290px; }
+}
+@media (max-width: 360px){
+  .notif-panel{ right:-40px; }
+}
+
+/* ---------- LOGO IMAGE (menu.jpg) ---------- */
+.logo-img{
+  display:block;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 3px 12px color-mix(in srgb, var(--accent) 40%, transparent))
+          drop-shadow(0 1px 3px rgba(0,0,0,.35));
+}
+.logo-img--sm{ width:46px; height:46px; }
+.logo-img--msg{ width:32px; height:32px; }
+.logo-img--lg{ width:92px; height:92px; margin:0 auto 18px; }
+
+.logo-img.is-thinking{
+  animation: logo-pulse 1.1s ease-in-out infinite;
+}
+@keyframes logo-pulse{
+  0%,100%{
+    transform:scale(1);
+    filter: drop-shadow(0 3px 12px color-mix(in srgb, var(--accent) 40%, transparent))
+            drop-shadow(0 1px 3px rgba(0,0,0,.35));
+  }
+  50%{
+    transform:scale(1.08);
+    filter: drop-shadow(0 4px 20px color-mix(in srgb, var(--accent) 75%, transparent))
+            drop-shadow(0 1px 3px rgba(0,0,0,.35));
+  }
+}
+
+/* ---------- ORB (logo / avatar / thinking indicator) ---------- */
+.orb{
+  position:relative;
+  width:42px; height:42px;
+  flex:0 0 auto;
+  display:grid; place-items:center;
+}
+.orb--sm{ width:40px; height:40px; }
+.orb--msg{ width:30px; height:30px; }
+.orb__core{
+  width:46%; height:46%;
+  border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.orb__ring{
+  position:absolute; inset:8%;
+  border-radius:50%;
+  border:1.6px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: orb-spin 6s linear infinite;
+}
+.orb__ring--2{
+  inset:-6%;
+  border-color: color-mix(in srgb, var(--accent-2) 45%, transparent);
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+@keyframes orb-spin{
+  from{ transform: rotate(0deg) scale(1); }
+  50%{ transform: rotate(180deg) scale(1.06); }
+  to{ transform: rotate(360deg) scale(1); }
+}
+.orb.is-thinking .orb__ring{ animation-duration: 1.6s; }
+.orb.is-thinking .orb__ring--2{ animation-duration: 2.2s; }
+.orb.is-thinking .orb__core{ animation: orb-pulse 1s ease-in-out infinite; }
+@keyframes orb-pulse{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.22); }
+}
+
+/* ---------- CHAT AREA ---------- */
+.chat{
+  flex: 1 1 auto;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:none; /* Firefox */
+  -ms-overflow-style:none; /* IE/Edge */
+}
+.chat__inner{
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-height:100%;
+}
+
+.msg{
+  display:flex;
+  gap:12px;
+  max-width: 84%;
+  min-width: 0;
+  /* qeyd: 'both' fill-mode İSTİFADƏ ETMƏ — animasiya bitdikdən sonra
+     transform elementdə "yapışıb" qalır və bu, sırf CSS spesifikasiyasına
+     görə həmin mesajı sükutən öz stacking-context-inə çevirir (transform
+     != none olan static/relative elementlər elə davranır ki, sanki
+     z-index:0 təyin olunub). Nəticədə bəzi hallarda mesaj bildiriş
+     panelinin ÜSTÜNƏ düşə bilirdi. Fill-mode saxlanılmayanda animasiya
+     bitəndə transform avtomatik "none"-a qayıdır və problem aradan
+     qalxır. Header tərəfində də əlavə təhlükəsizlik üçün .topbar-a
+     öz stacking-context-i verilib (aşağıya bax). */
+  animation: msg-in .38s var(--ease);
+}
+@keyframes msg-in{
+  from{ opacity:0; transform: translateY(10px) scale(.98); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+.msg--ai{ align-self:flex-start; min-width:0; }
+.msg--user{ align-self:flex-end; flex-direction:row-reverse; }
+
+.msg__bubble{
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  word-break: break-word;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+}
+.msg--ai .msg__bubble{
+  background: var(--ai-bubble);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-top-left-radius:6px;
+  color: var(--text);
+}
+.msg--user .msg__bubble{
+  background: var(--user-bubble);
+  color: var(--user-text);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 65%, transparent);
+  border-top-right-radius:6px;
+}
+
+/* ---------- Klaviatura effekti: Allote AI cavabı hərf-hərf yazılır ---------- */
+.msg__type-cursor{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  margin-left:1px;
+  vertical-align:-0.15em;
+  background: currentColor;
+  animation: msgCursorBlink .85s steps(1) infinite;
+}
+@keyframes msgCursorBlink{
+  0%, 50%{ opacity:1; }
+  50.01%, 100%{ opacity:0; }
+}
+.msg__bubble p{ margin: 0 0 8px; }
+.msg__bubble p:last-child{ margin-bottom:0; }
+.msg__bubble code{
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  padding: 2px 6px; border-radius:6px; font-size:.9em;
+}
+
+.msg__meta{
+  display:block; margin-top:6px; font-size:11px; opacity:.55;
+}
+
+/* typing indicator */
+.typing{
+  display:inline-flex; align-items:center; gap:4px; padding: 4px 2px;
+}
+.typing span{
+  width:6px; height:6px; border-radius:50%;
+  background: var(--text-dim);
+  animation: typing-bounce 1.1s infinite ease-in-out;
+}
+.typing span:nth-child(2){ animation-delay:.15s; }
+.typing span:nth-child(3){ animation-delay:.3s; }
+@keyframes typing-bounce{
+  0%,60%,100%{ transform: translateY(0); opacity:.4; }
+  30%{ transform: translateY(-5px); opacity:1; }
+}
+
+/* welcome / empty state */
+.welcome{
+  margin:auto;
+  text-align:center;
+  max-width: 460px;
+  padding: 30px 10px;
+  animation: msg-in .5s var(--ease) both;
+}
+.welcome .orb{ width:64px; height:64px; margin:0 auto 18px; }
+.welcome h2{
+  font-family: var(--font-display);
+  font-size:24px; margin: 0 0 8px;
+}
+.welcome p{ color: var(--text-dim); font-size:14.5px; margin:0 0 22px; line-height:1.6; }
+
+/* ---------- COMPOSER ---------- */
+.composer{
+  flex:0 0 auto;
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(14px);
+}
+.composer__bar{
+  max-width: 860px;
+  margin: 0 auto;
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px 8px 8px 14px;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.composer__bar:focus-within{
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.composer__input{
+  flex:1;
+  border:none; outline:none; resize:none;
+  background:transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  max-height: 160px;
+  padding: 8px 4px;
+}
+.composer__input::placeholder{ color: var(--text-dim); }
+
+.composer__attach{ border:none; background:transparent; }
+.composer__attach svg{ transition: transform .2s var(--ease); }
+.composer__attach:hover svg{ transform: translateY(2px); }
+
+/* Fayl yükləmə düyməsi — yalnız Proqramçı Rejimində görünür */
+.composer__filebtn{ border:none; background:transparent; display:none; }
+body.dev-mode .composer__filebtn{ display:inline-flex; }
+.composer__filebtn svg{ transition: transform .2s var(--ease); }
+.composer__filebtn:hover svg{ transform: translateY(-1px) scale(1.05); }
+
+.dev-files-chips{
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+  max-width:860px; margin: 0 auto 8px;
+  padding: 0 2px;
+}
+.dev-file-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 5px 8px 5px 9px;
+  border-radius:8px;
+  border:1px solid #383838;
+  background:#2d2d2d;
+  color:#c9c9c9;
+  font-family: var(--font-body);
+  font-size:12px; font-weight:600;
+  max-width: 220px;
+  cursor:default;
+}
+.dev-file-chip svg{ width:13px; height:13px; flex:0 0 auto; color:#8a90a6; }
+.dev-file-chip__name{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;
+}
+.dev-file-chip__size{ color:#7a7a7a; font-weight:500; font-size:11px; flex:0 0 auto; }
+.dev-file-chip__remove{
+  border:none; background:transparent; color:#8a8a8a; cursor:pointer;
+  font-size:15px; line-height:1; padding:0 0 0 2px; flex:0 0 auto;
+  transition: color .15s var(--ease);
+}
+.dev-file-chip__remove:hover{ color:#f14c4c; }
+.dev-file-chip.is-over-limit{ border-color: color-mix(in srgb, #f14c4c 45%, #383838); color:#f2a3a3; }
+.dev-file-chip--clear{
+  cursor:pointer; color:#9a9a9a; background:transparent; border-style:dashed;
+}
+.dev-file-chip--clear:hover{ color:#eaeaea; border-color:#4a4a4a; }
+.dev-file-chip__count{
+  font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#7a7a7a;
+  margin-left:2px;
+}
+.dev-file-chip__count.is-over{ color:#f2795c; font-weight:700; }
+
+.send-btn{
+  flex:0 0 auto;
+  width:42px; height:42px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#fff;
+  position:relative;
+  transition: transform .18s var(--ease), opacity .2s var(--ease);
+}
+.send-btn:active{ transform: scale(.92); }
+.send-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.send-btn svg{ width:18px; height:18px; }
+.loader-icon{ display:none; position:absolute; animation: spin 0.8s linear infinite; }
+.send-btn.is-loading .send-icon{ display:none; }
+.send-btn.is-loading .loader-icon{ display:block; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+.composer__hint{
+  max-width:860px; margin: 8px auto 0;
+  text-align:center;
+  font-size:11.5px;
+  color: var(--text-dim);
+}
+
+/* ---------- ADMIN PAKET SEÇİCİSİ (yalnız admin görür, inputun yuxarısında sağda) ---------- */
+.admin-plan-switch{
+  max-width:860px;
+  margin: 0 auto 8px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.admin-plan-switch__label{
+  font-size:11px;
+  color: var(--text-dim);
+  margin-right:2px;
+  white-space:nowrap;
+}
+.admin-plan-switch__pills{
+  display:flex;
+  gap:6px;
+  padding:3px;
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  border-radius: 999px;
+}
+.admin-plan-pill{
+  border:none;
+  cursor:pointer;
+  background:transparent;
+  color: var(--text-dim);
+  font-size:12px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:999px;
+  transition: background .18s var(--ease), color .18s var(--ease);
+  white-space:nowrap;
+}
+.admin-plan-pill:hover{ color: var(--text); }
+.admin-plan-pill.is-active{
+  background: var(--plan-pill-color, var(--accent));
+  color:#fff;
+}
+
+/* ---------- SCROLLBAR ---------- */
+.chat::-webkit-scrollbar{ width:0; height:0; display:none; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px){
+  :root{ --header-h: 64px; }
+  .topbar{ padding: 0 14px; }
+  .brand{ gap:10px; }
+  .brand__text h1{ font-size:16.5px; }
+  .status{ font-size:11.5px; }
+  .logo-img--sm{ width:38px; height:38px; }
+  .icon-btn{ width:34px; height:34px; }
+  .chat__inner{ padding: 18px 12px 28px; gap:14px; }
+  .msg{ max-width:92%; }
+  .composer{ padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .composer__bar{ padding: 6px 6px 6px 12px; }
+  .welcome h2{ font-size:20px; }
+  .sidebar{ width:78vw; max-width:300px; }
+  .sidebar__inner{ width:100%; }
+  .theme-grid{ grid-template-columns: repeat(2, 1fr); }
+
+  .plan-badge{ height:34px; padding:0 9px; gap:6px; }
+  .plan-badge__text{ max-width:78px; font-size:11.5px; }
+}
+
+@media (max-width: 360px){
+  .plan-badge__text{ max-width:0; opacity:0; }
+  .plan-badge{ padding:0 8px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* =========================================================
+   ŞƏKİL DÜZƏLTMƏ (image.js) — kart, animasiya, lightbox, slash-menu
+   ========================================================= */
+
+.msg__bubble--img{
+  padding: 14px;
+  background: var(--ai-bubble);
+  border: 1px solid var(--border);
+  border-top-left-radius: 6px;
+  box-shadow: var(--shadow);
+}
+.msg--user + .msg .msg__bubble--img,
+.msg__bubble--img{ max-width: 100%; }
+
+.img-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  min-width: 220px;
+}
+
+/* --- loading state --- */
+.img-card--loading{
+  padding: 22px 16px 18px;
+}
+.img-card__scene{
+  position:relative;
+  width:76px; height:76px;
+  display:flex; align-items:center; justify-content:center;
+}
+.img-card__ring{
+  position:absolute; inset:0;
+  border-radius:50%;
+  border: 2.5px solid transparent;
+  border-top-color: var(--accent);
+  border-right-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  animation: img-spin 1.1s linear infinite;
+}
+.img-card__ring--2{
+  inset: 10px;
+  border-top-color: var(--accent-2);
+  border-right-color: transparent;
+  animation: img-spin 1.6s linear infinite reverse;
+}
+@keyframes img-spin{ to{ transform: rotate(360deg); } }
+.img-card__spark{
+  width:26px; height:26px;
+  color: var(--accent);
+  animation: img-pulse 1.4s ease-in-out infinite;
+}
+@keyframes img-pulse{
+  0%,100%{ transform: scale(.85); opacity:.7; }
+  50%{ transform: scale(1.15); opacity:1; }
+}
+.img-card__status{
+  font-size:14px;
+  color: var(--text);
+  font-weight:600;
+  margin:0;
+  display:flex; align-items:center; gap:2px;
+}
+.img-card__status--error{ color: var(--danger); font-weight:500; }
+.img-dots span{
+  animation: img-dot-fade 1.3s infinite;
+  opacity:0;
+}
+.img-dots span:nth-child(1){ animation-delay:0s; }
+.img-dots span:nth-child(2){ animation-delay:.2s; }
+.img-dots span:nth-child(3){ animation-delay:.4s; }
+@keyframes img-dot-fade{
+  0%,100%{ opacity:0; } 50%{ opacity:1; }
+}
+.img-card__prompt{
+  font-size:12.5px;
+  color: var(--text-dim);
+  text-align:center;
+  margin:0;
+  max-width: 320px;
+  line-height:1.5;
+}
+
+/* --- result state --- */
+.img-card--done{ padding:0; align-items:stretch; animation: img-reveal .5s var(--ease) both; }
+@keyframes img-reveal{
+  from{ opacity:0; transform: scale(.97); }
+  to{ opacity:1; transform: scale(1); }
+}
+.img-card__frame{
+  border-radius: var(--radius-md);
+  overflow:hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  max-width: 340px;
+}
+.img-card__img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .3s var(--ease);
+}
+.img-card__img:hover{ transform: scale(1.015); }
+.img-card__prompt--done{
+  text-align:left;
+  padding: 10px 2px 0;
+  max-width: 340px;
+}
+.img-card__actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+  max-width:340px;
+}
+.img-btn{
+  flex:1;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition: all .2s var(--ease);
+}
+.img-btn:hover{
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.img-btn svg{ width:16px; height:16px; }
+
+.img-card--error{ padding: 20px 16px; }
+.img-card__scene--error{ color: var(--danger); }
+
+/* --- lightbox --- */
+.img-lightbox{
+  position:fixed; inset:0;
+  background: rgba(6,7,14,.86);
+  backdrop-filter: blur(6px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px;
+  opacity:0; pointer-events:none;
+  transition: opacity .25s var(--ease);
+  z-index: 200;
+  padding: 24px;
+}
+.img-lightbox.is-open{ opacity:1; pointer-events:auto; }
+.img-lightbox__img{
+  max-width: min(90vw, 720px);
+  max-height: 72vh;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
+  animation: img-reveal .3s var(--ease) both;
+}
+.img-lightbox__bar{ display:flex; gap:10px; }
+.img-lightbox__close{
+  position:absolute; top:20px; right:20px;
+  width:40px; height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+  color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+.img-lightbox__close:hover{ background: rgba(255,255,255,.18); }
+.img-btn--light{
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.25);
+  color:#fff;
+  flex: none;
+  padding: 10px 18px;
+}
+.img-btn--light:hover{ background: rgba(255,255,255,.2); }
+body.no-scroll{ overflow:hidden; }
+
+/* --- slash menu (composer üstündə) --- */
+.slash-menu{
+  position:relative;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transform: translateY(6px);
+  transition: all .22s var(--ease);
+  margin: 0 20px;
+}
+.slash-menu.is-open{
+  max-height: 160px;
+  opacity:1;
+  transform: translateY(0);
+  margin-bottom: 8px;
+}
+.slash-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor:pointer;
+  text-align:left;
+  box-shadow: var(--shadow);
+  transition: all .2s var(--ease);
+}
+.slash-item:hover{
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: var(--accent-soft);
+}
+.slash-item__icon{
+  width:36px; height:36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  flex:none;
+}
+.slash-item__icon svg{ width:19px; height:19px; }
+.slash-item__text{ display:flex; flex-direction:column; gap:1px; flex:1; min-width:0; }
+.slash-item__title{ font-size:14px; font-weight:600; }
+.slash-item__desc{ font-size:12px; color: var(--text-dim); }
+.slash-item__tag{
+  font-size:11.5px;
+  font-family: var(--font-body);
+  color: var(--text-dim);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex:none;
+}
+
+@media (max-width: 640px){
+  .slash-menu{ margin: 0 12px; }
+  .img-card__frame, .img-card__actions, .img-card__prompt--done{ max-width: 100%; }
+}
+
+/* =========================================================
+   THEME: DEV (Proqramçı Rejimi) — VS Code ilhamlı
+   ========================================================= */
+[data-theme="dev"]{
+  --bg: #1e1e1e;
+  --bg-2: #181818;
+  --surface: #252526;
+  --surface-2: #2d2d2d;
+  --border: #3c3c3c;
+  --text: #d4d4d4;
+  --text-dim: #8a8a8a;
+  --accent: #569cd6;
+  --accent-2: #4ec9b0;
+  --accent-soft: rgba(86,156,214,.16);
+  --user-bubble: linear-gradient(135deg,#0e639c,#1177bb);
+  --user-text: #ffffff;
+  --ai-bubble: #252526;
+  --danger: #f14c4c;
+  --shadow: 0 20px 50px -22px rgba(0,0,0,.7);
+}
+[data-theme="dev"] .bg-fx{
+  background:
+    radial-gradient(40vw 40vw at 10% -8%, rgba(86,156,214,.10), transparent 60%),
+    radial-gradient(34vw 34vw at 106% 6%, rgba(78,201,176,.08), transparent 60%),
+    var(--bg);
+  background-size: 200% 200%;
+  animation: bgFlowDark 20s ease-in-out infinite;
+}
+/* Dev rejimində proqramçı hissi üçün monospace toxunuşları */
+body.dev-mode{ --font-display: 'JetBrains Mono', var(--font-body); }
+body.dev-mode .brand__text h1{ font-weight:600; letter-spacing:-.01em; }
+body.dev-mode .composer__input{ font-family:'JetBrains Mono', monospace; font-size:14px; }
+body.dev-mode .msg--ai .msg__bubble{ border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); }
+
+.dev-toggle-btn.is-active{
+  color:#4ec9b0;
+  border-color: color-mix(in srgb, #4ec9b0 45%, var(--border));
+  background: color-mix(in srgb, #4ec9b0 12%, var(--surface-2));
+}
+.dev-toggle-btn.is-active:hover{ color:#4ec9b0; border-color: color-mix(in srgb, #4ec9b0 55%, var(--border)); }
+
+/* ---------- Proqramçı Rejimi keçid animasiyası ---------- */
+.dev-transition{
+  position:fixed; inset:0; z-index:300;
+  display:flex; align-items:center; justify-content:center;
+  background:#141414;
+  opacity:0; pointer-events:none;
+  transition: opacity .32s ease;
+}
+.dev-transition.is-active{ opacity:1; pointer-events:auto; }
+.dev-transition__card{
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+  animation: dt-card-in .4s cubic-bezier(.22,.9,.35,1) both;
+}
+@keyframes dt-card-in{
+  from{ opacity:0; transform: translateY(8px) scale(.94); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+.dev-transition__brackets{
+  font-family:'JetBrains Mono', monospace;
+  font-size:44px; font-weight:700;
+  color:#569cd6;
+  text-shadow: 0 0 26px rgba(86,156,214,.55);
+  animation: dt-brackets 1.1s ease-in-out infinite;
+}
+.dev-transition--off .dev-transition__brackets{ color:#8a8a8a; text-shadow:none; }
+@keyframes dt-brackets{
+  0%,100%{ transform: scale(1); opacity:.75; }
+  50%{ transform: scale(1.15); opacity:1; }
+}
+.dev-transition__bar{
+  width:220px; height:4px; border-radius:4px;
+  background:#2a2a2a; overflow:hidden;
+}
+.dev-transition__bar span{
+  display:block; height:100%; width:38%; border-radius:4px;
+  background:linear-gradient(90deg,#569cd6,#4ec9b0);
+  animation: dt-bar 1s ease-in-out infinite;
+}
+@keyframes dt-bar{
+  0%{ transform: translateX(-120%); }
+  100%{ transform: translateX(360%); }
+}
+.dev-transition__text{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12.5px;
+  letter-spacing:.03em;
+  color:#9a9a9a;
+}
+
+/* =========================================================
+   KOD BLOKLARI (codeblock.js) — VS Code / Claude görünüşü
+   ========================================================= */
+.code-typing{
+  display:flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  color: var(--text-dim);
+}
+.code-typing__brackets{
+  color: var(--accent);
+  font-weight:700;
+  animation: code-brackets-pulse 1.4s ease-in-out infinite;
+}
+@keyframes code-brackets-pulse{
+  0%,100%{ opacity:.55; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.12); }
+}
+
+.msg__bubble .code-block{ margin: 14px 0; }
+.msg__bubble > .code-block:first-child{ margin-top:2px; }
+.msg__bubble > .code-block:last-child{ margin-bottom:2px; }
+.msg__bubble p + .code-block,
+.msg__bubble .code-block + p{ margin-top:14px; }
+
+.code-block{
+  border-radius: 12px;
+  overflow:hidden;
+  border:1px solid #2a2a2a;
+  background:#1e1e1e;
+  box-shadow: 0 10px 30px -14px rgba(0,0,0,.5);
+  animation: code-block-in .4s var(--ease) both;
+  max-width: 100%;
+  min-width: 0;
+}
+@keyframes code-block-in{
+  from{ opacity:0; transform: translateY(6px) scale(.99); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+.code-block__header{
+  display:flex; align-items:center; gap:9px;
+  padding: 9px 10px 9px 14px;
+  background:#252526;
+  border-bottom:1px solid #2f2f2f;
+  min-width:0;
+}
+.code-block__dot{
+  width:9px; height:9px; border-radius:50%;
+  flex:0 0 auto;
+  box-shadow: 0 0 8px currentColor;
+}
+.code-block__lang{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12.5px; font-weight:600;
+  color:#cccccc;
+  letter-spacing:.01em;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+  flex:0 1 auto;
+}
+.code-block__lines{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:#6f6f6f;
+  margin-left:2px;
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.code-block__actions{
+  margin-left:auto;
+  display:flex; align-items:center; gap:6px;
+  flex:0 0 auto;
+}
+.code-block__btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 5px 9px;
+  border-radius:7px;
+  border:1px solid #383838;
+  background:#2d2d2d;
+  color:#b4b4b4;
+  font-family: var(--font-body);
+  font-size:12px; font-weight:600;
+  cursor:pointer;
+  transition: all .18s var(--ease);
+}
+.code-block__btn svg{ width:14px; height:14px; display:block; }
+.code-block__btn:hover{ color:#eaeaea; border-color:#4a4a4a; background:#343434; }
+.code-block__fav.is-fav{ color:#ffb020; border-color: color-mix(in srgb, #ffb020 40%, #383838); }
+.code-block__fav.is-fav:hover{ color:#ffb020; }
+.code-block__btn--danger:hover{ color:#f14c4c; border-color: color-mix(in srgb, #f14c4c 40%, #383838); }
+
+.code-block__copy .icon-check{ display:none; }
+.code-block__copy .icon-copy{ display:block; }
+.code-block__copy .code-block__copy-label{ display:none; }
+@media (min-width: 480px){
+  .code-block__copy .code-block__copy-label{ display:inline; }
+}
+.code-block.is-copied .code-block__copy{
+  color:#4ec9b0; border-color: color-mix(in srgb, #4ec9b0 45%, #383838);
+  background: color-mix(in srgb, #4ec9b0 14%, #2d2d2d);
+}
+.code-block.is-copied .code-block__copy .icon-copy{ display:none; }
+.code-block.is-copied .code-block__copy .icon-check{ display:block; }
+
+/* Performans Analizi düyməsi — yalnız Proqramçı Rejimində görünür */
+.code-block__perf{ display:none; position:relative; }
+body.dev-mode .code-block__perf{ display:inline-flex; }
+.code-block__perf .icon-bolt{ display:block; }
+.code-block__perf .icon-spinner{ display:none; animation: spin .8s linear infinite; }
+.code-block__perf.is-loading{ pointer-events:none; opacity:.75; }
+.code-block__perf.is-loading .icon-bolt{ display:none; }
+.code-block__perf.is-loading .icon-spinner{ display:block; }
+.code-block__perf.is-open{ color:#eaeaea; border-color: color-mix(in srgb, var(--accent) 45%, #383838); background: color-mix(in srgb, var(--accent) 12%, #2d2d2d); }
+
+.code-block__perf-panel{
+  border-top:1px solid #2f2f2f;
+  background:#181818;
+  overflow:hidden;
+  max-height:0;
+  transition: max-height .28s var(--ease);
+}
+.code-block__perf-panel.is-open{ max-height:2000px; }
+.code-block__perf-panel-inner{
+  padding: 14px 16px 16px;
+  font-size:13px; line-height:1.65;
+  color:#c9c9c9;
+}
+.code-block__perf-panel-inner p{ margin:0 0 10px; }
+.code-block__perf-panel-inner p:last-child{ margin-bottom:0; }
+.code-block__perf-panel-inner strong{ color:#eaeaea; }
+.code-block__perf-panel-inner code{
+  font-family:'JetBrains Mono', monospace; font-size:12px;
+  background:#262626; border:1px solid #333; border-radius:4px; padding:1px 5px;
+}
+.code-block__perf-panel-inner .code-block{ margin:10px 0; border-color:#2a2a2a; }
+.code-block__perf-loading{
+  display:flex; align-items:center; gap:9px;
+  color:#9a9a9a; font-size:13px; padding: 2px 0;
+}
+.code-block__perf-loading::before{
+  content:""; width:14px; height:14px; flex:0 0 auto;
+  border-radius:50%;
+  border:2px solid #3c3c3c; border-top-color: var(--accent);
+  animation: spin .7s linear infinite;
+}
+.code-block__perf-error{ color:#f2795c; font-size:13px; }
+
+.code-block__perf .code-block__perf-label{ display:none; }
+@media (min-width: 480px){
+  .code-block__perf .code-block__perf-label{ display:inline; }
+}
+
+.code-block__download{ color:#8ad39c; border-color: color-mix(in srgb, #4ec9b0 30%, #383838); }
+.code-block__download:hover{ color:#4ec9b0; border-color: color-mix(in srgb, #4ec9b0 55%, #383838); background: color-mix(in srgb, #4ec9b0 12%, #2d2d2d); }
+.code-block__download .code-block__download-label{ display:none; }
+@media (min-width: 560px){
+  .code-block__download .code-block__download-label{ display:inline; }
+}
+.code-block.is-downloaded .code-block__download{
+  color:#4ec9b0; border-color: color-mix(in srgb, #4ec9b0 45%, #383838);
+  background: color-mix(in srgb, #4ec9b0 14%, #2d2d2d);
+}
+
+.code-block__scroll{ overflow-x:auto; }
+.code-block__pre{
+  margin:0;
+  padding: 14px 16px;
+  background:#1e1e1e !important;
+}
+.code-block__pre code.hljs{
+  font-family:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important;
+  font-size:13.2px !important;
+  line-height:1.65 !important;
+  background: transparent !important;
+  white-space:pre !important;
+  tab-size:2;
+}
+.code-block__scroll::-webkit-scrollbar{ height:8px; }
+.code-block__scroll::-webkit-scrollbar-thumb{ background:#3c3c3c; border-radius:8px; }
+.code-block__scroll::-webkit-scrollbar-track{ background:transparent; }
+
+/* =========================================================
+   FAVORİT KODLAR MODALI
+   ========================================================= */
+.codefav-modal{ max-width:760px; width:100%; }
+.codefav-body-wrap{ padding-top:14px; }
+.codefav-body{
+  display:flex; flex-direction:column; gap:14px;
+  max-height:56vh; overflow-y:auto;
+  padding-right:2px;
+}
+.codefav-empty{
+  text-align:center;
+  color: var(--text-dim);
+  font-size:13.5px;
+  padding: 34px 10px;
+  line-height:1.6;
+}
+.codefav-card .code-block__copy .icon-check{ display:none; }
+.codefav-card.is-copied .code-block__copy{
+  color:#4ec9b0; border-color: color-mix(in srgb, #4ec9b0 45%, #383838);
+}
+.codefav-card.is-copied .code-block__copy .icon-copy{ display:none; }
+.codefav-card.is-copied .code-block__copy .icon-check{ display:block; }
+
+@media (max-width: 640px){
+  .code-block__lines{ display:none; }
+  .code-block__header{ padding: 8px 8px 8px 12px; }
+}
+
+/* =========================================================
+   KOD PAKETLƏRİ + BƏXT ÇARXI
+   ========================================================= */
+.plans-modal{ max-width:760px; width:100%; }
+.plans-body{ padding-top:14px; }
+
+.plan-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+  margin-top:6px;
+}
+.plan-vip-banner{
+  grid-column: 1 / -1;
+  display:flex; align-items:center; gap:8px;
+  padding:10px 14px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, #ffb020 16%, var(--surface-2));
+  color: #ffb020;
+  border:1px solid color-mix(in srgb, #ffb020 40%, var(--border));
+  font-size:13px;
+  margin-bottom:2px;
+}
+.plan-vip-banner span strong{ color: var(--text); }
+
+.plan-card{
+  position:relative;
+  padding:16px 14px 14px;
+  border-radius: var(--radius-md);
+  border:1.4px solid var(--border);
+  background: var(--surface-2);
+  display:flex; flex-direction:column; gap:8px;
+  overflow:hidden;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.plan-card::before{
+  content:"";
+  position:absolute; inset:0 0 auto 0; height:3px;
+  background: var(--plan-color, var(--accent));
+}
+.plan-card:hover{ transform: translateY(-2px); }
+.plan-card.is-active{
+  border-color: color-mix(in srgb, var(--plan-color, var(--accent)) 55%, var(--border));
+  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--plan-color, var(--accent)) 60%, transparent);
+}
+.plan-card.is-locked{ opacity:.72; }
+
+.plan-card__top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.plan-card__name{ font-family: var(--font-display); font-weight:700; font-size:14.5px; }
+.plan-card__badge{
+  font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  padding:3px 8px; border-radius:999px;
+  color: var(--plan-color, var(--accent));
+  background: color-mix(in srgb, var(--plan-color, var(--accent)) 16%, transparent);
+}
+.plan-card__desc{ font-size:12.3px; color: var(--text-dim); line-height:1.5; margin:0; min-height:52px; }
+.plan-card__limit{ font-size:12px; font-weight:600; color: var(--text); }
+
+.plan-status{
+  font-size:11.5px; color: var(--text-dim);
+  padding-top:6px; border-top:1px dashed var(--border);
+  line-height:1.5;
+}
+.plan-status--active{ color: var(--plan-color, var(--accent)); font-weight:600; }
+.plan-status--locked{ color: var(--danger); }
+
+.promo-form{ display:flex; gap:8px; margin-top:4px; }
+.promo-input{ flex:1; }
+.promo-msg{ min-height:18px; font-size:12.5px; margin:8px 0 0; }
+.promo-msg--ok{ color:#12c2a6; }
+.promo-msg--error{ color: var(--danger); }
+
+.wheel-wrap{
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+  margin-top:18px;
+}
+.wheel-stage{
+  position:relative;
+  width:240px; height:240px;
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,.35));
+}
+.wheel-svg{ width:100%; height:100%; display:block; border-radius:50%; }
+.wheel-slice-label{
+  fill:#fff; font-size:13px; font-weight:700; font-family: var(--font-display);
+  paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width:2px;
+}
+.wheel-slice-sub{
+  fill: rgba(255,255,255,.85); font-size:9.5px; font-weight:600;
+}
+.wheel-pointer{
+  position:absolute; top:-8px; left:50%; transform: translateX(-50%);
+  width:0; height:0; z-index:2;
+  border-left:11px solid transparent;
+  border-right:11px solid transparent;
+  border-top:20px solid var(--text);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.4));
+}
+.wheel-hub{
+  position:absolute; top:50%; left:50%; transform: translate(-50%,-50%);
+  width:46px; height:46px; border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; box-shadow: 0 4px 14px -4px rgba(0,0,0,.5), 0 0 0 4px var(--surface);
+  z-index:2;
+}
+.wheel-spin-btn{ width:auto; padding:11px 28px; }
+.wheel-spin-btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+
+.wheel-result{ margin-top:4px; min-height:2px; }
+.wheel-result__card{
+  padding:14px 16px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, #ffb020 12%, var(--surface-2));
+  border:1px solid color-mix(in srgb, #ffb020 35%, var(--border));
+  font-size:13.5px; line-height:1.6;
+  text-align:center;
+}
+.wheel-result__card code{
+  display:inline-block; margin-top:4px;
+  background: var(--surface); padding:3px 8px; border-radius:6px;
+  font-family: var(--font-mono, monospace);
+  color: var(--accent-2);
+  letter-spacing:.02em;
+}
+
+@media (max-width: 640px){
+  .plan-grid{ grid-template-columns:1fr; }
+  .plan-card__desc{ min-height:0; }
+  .promo-form{ flex-direction:column; }
+  .wheel-stage{ width:210px; height:210px; }
+}
+
+/* =========================================================
+   GİZLİ ADMİN PANELİ (bugünkü/sabahkı promokod)
+   ========================================================= */
+.admin-modal{ max-width:440px; }
+.admin-code-row{
+  display:flex; align-items:center; gap:10px;
+  padding:12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border:1px solid var(--border);
+  margin-bottom:10px;
+}
+.admin-code-label{ font-size:12px; color: var(--text-dim); flex:0 0 auto; min-width:82px; }
+.admin-code-value{
+  flex:1;
+  font-family:'JetBrains Mono', ui-monospace, monospace;
+  font-size:16px; font-weight:700; letter-spacing:.03em;
+  color: var(--accent);
+}
+.brand__text h1{ cursor: default; user-select:none; }
+
+/* =========================================================
+   MARKET + ALLOTEIUM
+   ========================================================= */
+.alloteium-badge{ gap:6px; }
+.alloteium-badge__icon{ display:flex; align-items:center; justify-content:center; line-height:0; }
+.alloteium-badge__icon svg{ display:block; filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.alloteium-coin{ display:block; }
+
+.market-modal{ max-width:760px; width:100%; }
+.market-body{ padding-top:14px; }
+
+.market-balance{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, color-mix(in srgb, #ff8a3d 12%, var(--surface-2)), color-mix(in srgb, #12c26a 12%, var(--surface-2)));
+  border:1px solid var(--border);
+  margin-top:6px;
+}
+.market-balance__icon{ display:flex; line-height:0; flex:0 0 auto; }
+.market-balance__info{ display:flex; flex-direction:column; flex:1; min-width:0; }
+.market-balance__num{ font-family: var(--font-display); font-size:22px; font-weight:700; line-height:1.2; }
+.market-balance__label{ font-size:11.5px; color: var(--text-dim); text-transform:uppercase; letter-spacing:.05em; }
+.market-daily-btn{ flex:0 0 auto; white-space:nowrap; }
+.market-daily-btn:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+
+.market-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+  margin-top:6px;
+}
+.market-card{
+  position:relative;
+  padding:16px 14px 14px;
+  border-radius: var(--radius-md);
+  border:1.4px solid var(--border);
+  background: var(--surface-2);
+  display:flex; flex-direction:column; gap:8px;
+  overflow:hidden;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.market-card::before{
+  content:"";
+  position:absolute; inset:0 0 auto 0; height:3px;
+  background: var(--plan-color, var(--accent));
+}
+.market-card:hover{ transform: translateY(-2px); }
+.market-card__top{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.market-card__name{ font-family: var(--font-display); font-weight:700; font-size:14.5px; }
+.market-card__badge{
+  font-size:10.5px; font-weight:700; letter-spacing:.03em;
+  padding:3px 8px; border-radius:999px;
+  color: var(--plan-color, var(--accent));
+  background: color-mix(in srgb, var(--plan-color, var(--accent)) 16%, transparent);
+  white-space:nowrap;
+}
+.market-card__desc{ font-size:12.3px; color: var(--text-dim); line-height:1.5; margin:0; min-height:52px; }
+.market-status{
+  font-size:11.5px; color: var(--text-dim);
+  padding-top:6px; border-top:1px dashed var(--border);
+}
+.market-status--active{ color: var(--plan-color, var(--accent)); font-weight:600; }
+.market-buy-btn{
+  margin-top:2px; width:100%;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.market-buy-btn svg{ flex:0 0 auto; }
+
+@media (max-width: 640px){
+  .market-grid{ grid-template-columns:1fr; }
+  .market-card__desc{ min-height:0; }
+  .market-balance{ flex-wrap:wrap; }
+  .market-daily-btn{ width:100%; }
+}
+
+/* ================================================================
+   GÜNDƏLİK PROMOKOD POPUP — neon, işıqlı, cəlbedici
+   ================================================================ */
+.daily-promo-modal{
+  position:relative;
+  max-width:420px; width:100%;
+  overflow:visible;
+  background: linear-gradient(180deg, #0c0e1e 0%, #14172f 100%);
+  border:none;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px -18px rgba(0,0,0,.65);
+  text-align:center;
+}
+.daily-promo__glow{
+  position:absolute; inset:-2px; z-index:1;
+  border-radius:24px;
+  padding:2px;
+  background: linear-gradient(115deg, #7c6cff, #4fd1c5, #ff5ca8, #ffb020, #7c6cff);
+  background-size: 320% 320%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: dailyPromoBorder 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes dailyPromoBorder{
+  0%{ background-position:0% 50%; }
+  100%{ background-position:320% 50%; }
+}
+.daily-promo-close{
+  position:absolute; top:12px; right:12px; z-index:3;
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.14);
+  color: rgba(235,235,245,.75);
+}
+.daily-promo-close:hover{ color:#fff; border-color: rgba(255,255,255,.3); }
+.daily-promo__body{
+  position:relative; z-index:2;
+  padding:38px 28px 30px;
+}
+.daily-promo__icon{
+  font-size:40px; line-height:1;
+  margin-bottom:10px;
+  filter: drop-shadow(0 0 14px rgba(124,108,255,.75));
+  animation: dailyPromoFloat 2.6s ease-in-out infinite;
+}
+@keyframes dailyPromoFloat{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-7px) rotate(-4deg); }
+}
+.daily-promo__title{
+  font-family: var(--font-display);
+  font-size:20px; font-weight:800;
+  margin:0 0 10px;
+  background: linear-gradient(120deg, #b7aeff, #7ee8db 45%, #ff9fce);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 22px rgba(124,108,255,.35);
+}
+.daily-promo__hint{
+  font-size:13px; line-height:1.65; color: rgba(228,228,242,.72);
+  margin:0 0 22px;
+}
+.daily-promo__hint strong{ color:#fff; }
+.daily-promo__code{
+  font-family: var(--font-display);
+  font-size:25px; font-weight:800; letter-spacing:.07em;
+  padding:15px 12px; border-radius:14px;
+  color:#fff;
+  background: rgba(124,108,255,.12);
+  border:1px solid rgba(124,108,255,.55);
+  text-shadow: 0 0 10px rgba(124,108,255,.9), 0 0 22px rgba(79,209,197,.55);
+  box-shadow:
+    0 0 0 3px rgba(124,108,255,.08),
+    0 0 28px -4px rgba(124,108,255,.7) inset,
+    0 0 46px -8px rgba(79,209,197,.55);
+  animation: dailyPromoPulse 2.2s ease-in-out infinite;
+  margin-bottom:22px;
+  word-break: break-all;
+  user-select: all;
+}
+@keyframes dailyPromoPulse{
+  0%,100%{
+    box-shadow:
+      0 0 0 3px rgba(124,108,255,.08),
+      0 0 28px -4px rgba(124,108,255,.7) inset,
+      0 0 46px -8px rgba(79,209,197,.55);
+    border-color: rgba(124,108,255,.55);
+  }
+  50%{
+    box-shadow:
+      0 0 0 3px rgba(124,108,255,.18),
+      0 0 42px -2px rgba(124,108,255,.95) inset,
+      0 0 64px -6px rgba(79,209,197,.85);
+    border-color: rgba(79,209,197,.7);
+  }
+}
+.daily-promo__actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.daily-promo__actions .mem-mini-btn{ min-width:104px; }
+.daily-promo__go{ width:auto; min-width:180px; }
+
+@media (max-width: 480px){
+  .daily-promo__body{ padding:32px 20px 24px; }
+  .daily-promo__code{ font-size:20px; }
+}
+
+/* ================================================================
+   PET (EV HEYVANI) — sidebar düyməsi, modal, animasiyalar
+   ================================================================ */
+
+/* ---------- Sidebar düyməsi ---------- */
+.sidebar-pet-btn{
+  margin-top: 8px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, #ff5ca8 22%, var(--surface)),
+    color-mix(in srgb, #ffb020 22%, var(--surface)));
+  border: 1px solid color-mix(in srgb, #ff5ca8 50%, var(--border));
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .3px;
+  animation: petSidebarPulse 2.8s ease-in-out infinite;
+}
+.sidebar-pet-btn svg{ color:#ff5ca8; filter: drop-shadow(0 0 4px rgba(255,92,168,.6)); }
+.sidebar-pet-btn:hover{
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(255,92,168,.55) inset,
+    0 0 22px -2px rgba(255,92,168,.85),
+    0 0 42px -6px rgba(255,176,32,.7);
+}
+@keyframes petSidebarPulse{
+  0%,100%{ box-shadow: 0 0 0 1px rgba(255,92,168,.3) inset, 0 0 12px -2px rgba(255,92,168,.5); }
+  50%{ box-shadow: 0 0 0 1px rgba(255,92,168,.5) inset, 0 0 18px -1px rgba(255,92,168,.8); }
+}
+@media (prefers-reduced-motion: reduce){ .sidebar-pet-btn{ animation:none; } }
+
+/* ================================================================
+   MOBİL PERFORMANS DÜZƏLİŞLƏRİ
+   ---------------------------------------------------------
+   Telefonlarda "donma / gec reaksiya" hissi əsasən bunlardan
+   yaranır: (1) tam ekranı örtən sonsuz fon animasiyası, (2) bu
+   animasiyanın üstündə 3 ayrı yerdə işləyən backdrop-filter blur
+   (hər kadrda yenidən hesablanır), (3) sidebar-dakı iki düymənin
+   fasiləsiz box-shadow "nəbz" animasiyası. Zəif GPU-lu telefonlarda
+   bunların cəmi əsas thread-i və kompozisiyanı boğur. Aşağıda bu
+   üçü mobil ekranlarda (və "coarse pointer" olan, yəni barmaqla
+   idarə olunan) cihazlarda yüngülləşdirilir/söndürülür.
+   ================================================================ */
+@media (max-width: 900px), (pointer: coarse){
+  .bg-fx{
+    animation: none;
+    background-position: 0% 0% !important;
+  }
+  .sidebar,
+  .topbar,
+  .composer{
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+  }
+  .sidebar-market-btn,
+  .sidebar-pet-btn{
+    animation: none;
+  }
+}
+
+/* ============ GİRİŞ (INTRO) ANİMASİYASI ============ */
+.intro{
+  position:fixed; inset:0; z-index:99999;
+  background:#000;
+  opacity:1; overflow:hidden;
+  transition:opacity .9s cubic-bezier(.4,0,.2,1), filter .9s cubic-bezier(.4,0,.2,1);
+  will-change:opacity,filter;
+}
+.intro.is-fading{opacity:0; filter:blur(14px); transform:scale(1.04);}
+.intro.is-done{display:none;}
+
+/* İki ayrı "qat": video (giriş) görünüşü və qarşılama görünüşü.
+   Hər ikisi tam ekranı örtür — biri digərini itələmir,
+   sadəcə üst-üstə yumşaq fade ilə bir-birini əvəz edir. */
+.intro__view{
+  position:absolute; inset:0;
+  opacity:0;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+.intro__view.is-active{ opacity:1; pointer-events:auto; }
+
+.intro__grid{
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(124,92,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(124,92,255,.12) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(60% 60% at 50% 50%, #000 10%, transparent 78%);
+  animation:introGridPan 6s linear infinite;
+}
+@keyframes introGridPan{from{background-position:0 0;} to{background-position:120px 120px;}}
+
+.intro__particles{position:absolute; inset:0; z-index:1; pointer-events:none;}
+.intro__particles span{
+  position:absolute; width:4px; height:4px; border-radius:50%;
+  background:linear-gradient(135deg,#7c5cff,#00e0c6);
+  box-shadow:0 0 8px currentColor;
+  animation:introParticleFly 2.8s ease-out infinite;
+}
+@keyframes introParticleFly{
+  0%{transform:translate(0,0) scale(0); opacity:1;}
+  70%{opacity:1;}
+  100%{transform:var(--fly); opacity:0; scale:1.4;}
+}
+
+/* ---------- Video (giriş) — tam ekran, çərçivəsiz ---------- */
+.intro__video{
+  position:fixed; inset:0; z-index:2;
+  width:100vw; height:100vh; height:100dvh;
+  object-fit:cover; display:block;
+  background:#000;
+  opacity:0; transform:scale(1.045);
+  transition:opacity 1.1s cubic-bezier(.22,.9,.35,1), transform 1.4s cubic-bezier(.22,.9,.35,1);
+}
+.intro__video.is-ready{ opacity:1; transform:scale(1); }
+
+.intro__vignette{
+  position:fixed; inset:0; z-index:3; pointer-events:none;
+  background:
+    radial-gradient(140% 100% at 50% 50%, transparent 45%, rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 18%, transparent 82%, rgba(0,0,0,.4) 100%);
+}
+.intro__scan{
+  position:fixed; z-index:3; left:0; right:0; height:35%;
+  background:linear-gradient(180deg, transparent, rgba(255,255,255,.06), transparent);
+  animation:introScanMove 3.4s ease-in-out infinite;
+  pointer-events:none; mix-blend-mode:overlay;
+}
+@keyframes introScanMove{ 0%{ top:-40%; } 100%{ top:105%; } }
+
+.intro__brand{
+  position:fixed; z-index:4; top:22px; left:24px;
+  display:flex; align-items:center; gap:8px;
+  font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13px;
+  letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55);
+  opacity:0; animation:introTextIn .5s cubic-bezier(.22,.9,.35,1) .5s forwards;
+}
+.intro__brand em{ font-style:normal; background:linear-gradient(90deg,#7c5cff,#00e0c6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.intro__brand-dot{ width:6px; height:6px; border-radius:50%; background:#00e0c6; box-shadow:0 0 8px #00e0c6; }
+@keyframes introTextIn{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
+
+.intro__loading{
+  position:fixed; inset:0; z-index:5; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:10px; background:#000;
+  transition:opacity .5s cubic-bezier(.4,0,.2,1);
+}
+.intro__loading.is-hidden{ opacity:0; pointer-events:none; }
+.intro__spinner{
+  width:32px; height:32px; border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.15);
+  border-top-color:#7c5cff; border-right-color:#00e0c6;
+  animation:introSpin .9s linear infinite;
+}
+@keyframes introSpin{ to{ transform:rotate(360deg); } }
+.intro__loading span{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.06em; color:#9a9cb8; }
+
+.intro__controls{ position:fixed; z-index:6; bottom:22px; right:22px; display:flex; gap:8px; }
+.intro__btn{
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(10,10,20,.5); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.16);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; cursor:pointer; transition:background .2s;
+}
+.intro__btn:hover{ background:rgba(124,92,255,.35); }
+.intro__btn svg{ width:15px; height:15px; }
+
+.intro__skip{
+  position:fixed; z-index:6; bottom:24px; left:24px;
+  border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04);
+  color:#c7c9e0; font-family:'Inter', sans-serif; font-size:12.5px;
+  padding:8px 16px; border-radius:999px; cursor:pointer;
+  opacity:0; transform:translateY(6px); pointer-events:none;
+  transition:opacity .4s, transform .4s, background .2s, color .2s;
+}
+.intro__skip.is-visible{ opacity:1; transform:translateY(0); pointer-events:auto; }
+.intro__skip:hover{ background:rgba(255,255,255,.09); color:#f2f2fb; }
+
+.intro__tap{
+  position:fixed; inset:0; z-index:8; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:20px;
+  background:rgba(6,6,14,.72); backdrop-filter:blur(4px);
+  cursor:pointer; transition:opacity .45s cubic-bezier(.22,.9,.35,1), visibility .45s;
+}
+.intro__tap.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.intro__tap-ring{ position:relative; width:58px; height:58px; }
+.intro__tap-ring::before, .intro__tap-ring::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border:2px solid #7c5cff;
+  animation:introTapPulse 1.7s ease-out infinite;
+}
+.intro__tap-ring::after{ animation-delay:.85s; }
+.intro__tap-dot{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:14px; height:14px; border-radius:50%;
+  background:#7c5cff; box-shadow:0 0 16px #7c5cff;
+}
+@keyframes introTapPulse{
+  0%{ transform:scale(.55); opacity:1; }
+  100%{ transform:scale(2); opacity:0; }
+}
+.intro__tap-text{
+  font-family:'Inter', sans-serif; font-size:13.5px; letter-spacing:.05em;
+  color:#fff; text-align:center; padding:0 28px;
+}
+
+/* ---------- Qarşılama (Xoş gəldin) qatı ---------- */
+.intro__welcome{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  background:#000;
+  transform:scale(.92);
+}
+.intro__welcome.is-active{
+  transform:scale(1);
+}
+.intro__welcome-heart{
+  width:52px; height:52px;
+  animation:introHeartBeat 1.1s ease-in-out infinite;
+  filter:drop-shadow(0 0 18px rgba(255,92,168,.55));
+}
+@keyframes introHeartBeat{0%,100%{transform:scale(1);}25%{transform:scale(1.16);}45%{transform:scale(.96);}}
+.intro__welcome-text{
+  font-family:'Space Grotesk', sans-serif; font-weight:800; font-size:28px; color:#f2f2fb;
+  letter-spacing:-.01em;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .intro *{animation:none!important; transition:none!important;}
+}
+@media(max-width:600px){
+  .intro__brand{ font-size:11.5px; top:16px; left:18px; }
+  .intro__controls{ bottom:16px; right:16px; }
+  .intro__skip{ bottom:16px; left:16px; font-size:12px; padding:7px 14px; }
+  .intro__welcome-heart{width:44px; height:44px;}
+  .intro__welcome-text{font-size:23px;}
+  .intro__tap-text{ font-size:12.5px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ GİRİŞ ANİMASİYASI ============ -->
+<div class="intro" id="introOverlay">
+  <div class="intro__grid"></div>
+  <div class="intro__particles" id="introParticles"></div>
+
+  <div class="intro__view is-active" id="introLoading">
+    <video class="intro__video" id="introVideo" src="allote-ai-intro.mp4" playsinline preload="auto"></video>
+    <div class="intro__vignette"></div>
+    <div class="intro__scan"></div>
+    <div class="intro__brand"><span class="intro__brand-dot"></span>Allote <em>AI</em></div>
+
+    <div class="intro__loading" id="introBuffering">
+      <div class="intro__spinner"></div>
+      <span>Yüklənir…</span>
+    </div>
+
+    <div class="intro__tap" id="introTap">
+      <div class="intro__tap-ring"><div class="intro__tap-dot"></div></div>
+      <span class="intro__tap-text">Davam etmək üçün ekrana toxunun</span>
+    </div>
+
+    <button class="intro__skip" id="introSkipBtn" type="button">Keç →</button>
+  </div>
+
+  <div class="intro__view intro__welcome" id="introWelcome">
+    <svg class="intro__welcome-heart" viewBox="0 0 24 24" fill="url(#introGrad2)">
+      <path d="M12 21s-7.6-4.6-10.2-9.1C.4 8.6 1.8 5 5.3 4.1c2.1-.5 4.1.4 5.2 2.1a.6.6 0 0 0 1 0c1.1-1.7 3.1-2.6 5.2-2.1 3.5.9 4.9 4.5 3.5 7.8C19.6 16.4 12 21 12 21Z"/>
+      <defs>
+        <linearGradient id="introGrad2" x1="2" y1="4" x2="22" y2="21">
+          <stop offset="0" stop-color="#ff5ca8"/>
+          <stop offset="1" stop-color="#7c5cff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <h2 class="intro__welcome-text">Xoş gəldin</h2>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay = document.getElementById('introOverlay');
+  var loadingView = document.getElementById('introLoading');
+  var welcomeView = document.getElementById('introWelcome');
+  var particlesEl = document.getElementById('introParticles');
+  var video = document.getElementById('introVideo');
+  var buffering = document.getElementById('introBuffering');
+  var skipBtn = document.getElementById('introSkipBtn');
+  var tapPrompt = document.getElementById('introTap');
+
+  // Əgər istifadəçi saytın öz içindən (məs. Home səhifəsindəki
+  // "Allote AI-ya keç" düymələrindən) linkə klikləyərək gəlibsə,
+  // artıq bir "jest" verilib — toxunma mesajı göstərmədən intronu
+  // birbaşa səsli başladırıq.
+  var cameFromSite = false;
+  try{
+    cameFromSite = !!document.referrer && document.referrer.indexOf(location.origin) === 0;
+  }catch(e){}
+  if (cameFromSite) tapPrompt.classList.add('is-hidden');
+
+  document.documentElement.style.overflow = 'hidden';
+
+  // Səs həmişə açıq olsun
+  video.muted = false;
+  video.volume = 1;
+
+  var count = 22;
+  for (var i = 0; i < count; i++){
+    var p = document.createElement('span');
+    var angle = Math.random() * Math.PI * 2;
+    var dist = 170 + Math.random() * 230;
+    var x = Math.cos(angle) * dist;
+    var y = Math.sin(angle) * dist;
+    p.style.setProperty('--fly', 'translate(' + x + 'px, ' + y + 'px)');
+    p.style.left = '50%';
+    p.style.top = '46%';
+    p.style.animationDelay = (Math.random() * 1.8) + 's';
+    p.style.color = ['#7c5cff', '#00e0c6', '#ff5ca8'][i % 3];
+    particlesEl.appendChild(p);
+  }
+
+  var WELCOME_MS = 1300;   // "Xoş gəldin" neçə müddət görünür
+  var OVERLAY_FADE_MS = 900;
+
+  var doneAlready = false;
+  var started = false;
+  var safety = null;
+
+  function goToWelcome(){
+    if (doneAlready) return;
+    doneAlready = true;
+    loadingView.classList.remove('is-active');
+    welcomeView.classList.add('is-active');
+
+    setTimeout(function(){
+      overlay.classList.add('is-fading');
+      document.documentElement.style.overflow = '';
+      setTimeout(function(){
+        overlay.classList.add('is-done');
+        overlay.remove();
+      }, OVERLAY_FADE_MS);
+    }, WELCOME_MS);
+  }
+
+  video.addEventListener('loadeddata', function(){
+    buffering.classList.add('is-hidden');
+    video.classList.add('is-ready');
+  });
+
+  video.addEventListener('ended', function(){
+    clearTimeout(safety);
+    goToWelcome();
+  });
+
+  video.addEventListener('error', function(){
+    clearTimeout(safety);
+    goToWelcome();
+  });
+
+  // İstifadəçi ekrana toxunana/klikləyənə qədər video başlamır —
+  // toxunuş özü "istifadəçi jesti" sayılır və səs həmişə açıq gələcək.
+  function startPlayback(){
+    if (started) return;
+    started = true;
+    tapPrompt.classList.add('is-hidden');
+    video.muted = false;
+    video.volume = 1;
+    var p = video.play();
+    if (p && p.catch){
+      p.catch(function(){
+        // Sessiz fallback (mesaj göstərmədən) — ilk toxunuşda səsli davam et.
+        var retry = function(){ video.muted = false; video.play().catch(function(){}); };
+        document.addEventListener('click', retry, { once:true });
+        document.addEventListener('touchstart', retry, { once:true });
+      });
+    }
+    // Video heç vaxt bitmirsə / yüklənmirsə deyə bir təhlükəsizlik limiti —
+    // istifadəçi heç vaxt bu ekranda ilişib qalmasın.
+    safety = setTimeout(goToWelcome, 11000);
+    setTimeout(function(){ skipBtn.classList.add('is-visible'); }, 2200);
+  }
+
+  if (cameFromSite){
+    // Artıq jest verilib — toxunma mesajı olmadan birbaşa başlat.
+    startPlayback();
+  } else {
+    tapPrompt.addEventListener('click', startPlayback);
+    tapPrompt.addEventListener('touchstart', startPlayback, { passive:true });
+  }
+
+  skipBtn.addEventListener('click', function(){
+    clearTimeout(safety);
+    goToWelcome();
+  });
+})();
+</script>
+
+<div class="bg-fx" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar is-collapsed" id="sidebar">
+    <div class="sidebar__inner">
+      <div class="sidebar__header">
+        <button class="new-chat-btn" id="newChatBtn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Yeni söhbət
+        </button>
+        <button class="new-chat-btn sidebar-market-btn" id="sidebarMarketBtn" title="Market" aria-label="Market">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5 5.6 4h12.8L20 8.5M4 8.5h16M4 8.5 4.9 19a1.6 1.6 0 0 0 1.6 1.5h11a1.6 1.6 0 0 0 1.6-1.5l.9-10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Market
+        </button>
+        <a class="new-chat-btn sidebar-pet-btn" id="sidebarPetBtn" href="pet.html" title="Pet" aria-label="Ev heyvanı">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2c1 0 1.8 1.1 1.8 2.4S9.5 10 8.5 10s-1.8-1.1-1.8-2.4 .8-2.4 1.8-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 5.2c1 0 1.8 1.1 1.8 2.4S16.5 10 15.5 10s-1.8-1.1-1.8-2.4 .8-2.4 1.8-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.6 10.4c.9-.3 1.9.4 2.1 1.6s-.4 2.4-1.3 2.7-1.9-.4-2.1-1.6.4-2.4 1.3-2.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19.4 10.4c-.9-.3-1.9.4-2.1 1.6s.4 2.4 1.3 2.7 1.9-.4 2.1-1.6-.4-2.4-1.3-2.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11c2.8 0 5 2 5 4.6 0 2.1-1.7 3.7-3.6 3.2-.4-.1-.9-.1-1.4 0-1.9.5-3.6-1.1-3.6-3.2C8.4 13 10.6 11 12 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          Pet
+        </a>
+      </div>
+      <div class="sidebar__list" id="conversationList"></div>
+      <div class="sidebar__account" id="sidebarAccount"></div>
+      <div class="sidebar__footer">
+        <img src="menu.jpg" alt="Allote AI" class="logo-img logo-img--sm">
+        <span>Allote <em>AI</em></span>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main">
+    <!-- ============ HEADER ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <button class="icon-btn" id="sidebarToggle" title="Söhbətlər" aria-label="Söhbətlər siyahısı">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <img src="menu.jpg" alt="Allote AI" class="logo-img logo-img--sm">
+        <div class="brand__text">
+          <h1>Allote <em>AI</em></h1>
+          <!-- <p class="status"><span class="status__dot"></span>Онлайн — danışmağa hazıram</p> -->
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <a class="icon-btn" id="homeBtn" href="Home.html" title="Ana Səhifəyə qayıt" aria-label="Ana Səhifəyə qayıt">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 0 0 1 1h3.5v-5.5h3V20H17a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="plan-badge alloteium-badge" id="alloteiumBadgeBtn" title="Alloteium balansı — Market" aria-label="Alloteium balansı — Market">
+          <span class="alloteium-badge__icon" id="alloteiumBadgeIcon"></span>
+          <span class="plan-badge__text" id="alloteiumBadgeText">0</span>
+        </button>
+        <button class="plan-badge" id="planBadgeBtn" title="Aktiv kod paketi" aria-label="Aktiv kod paketi">
+          <span class="plan-badge__dot" id="planBadgeDot"></span>
+          <span class="plan-badge__text" id="planBadgeText">Allote Okush</span>
+        </button>
+        <button class="icon-btn icon-btn--tool dev-toggle-btn" id="devModeBtn" title="Proqramçı Rejimi" aria-label="Proqramçı Rejimi">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4.2 4 4.2 4M15.5 8l4.2 4-4.2 4M13.2 5.5l-2.4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--tool" id="codeFavBtn" title="Favorit Kodlar" aria-label="Favorit Kodlar">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--tool" id="codePlansBtn" title="Kod Paketləri" aria-label="Kod Paketləri">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M18.4 5.6l-2.3 2.3M7.9 16.1l-2.3 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--tool" id="memoryBtn" title="Yaddaş Paneli" aria-label="Yaddaş Paneli">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 15v2.2M14.5 15v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--tool" id="clearChat" title="Bu söhbəti təmizlə" aria-label="Bu söhbəti təmizlə">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 .7 12a2 2 0 0 0 2 1.9h4.6a2 2 0 0 0 2-1.9L17 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="notif-wrap" id="notifWrap">
+          <button class="icon-btn notif-bell" id="notifBellBtn" title="Bildirişlər" aria-label="Bildirişlər">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.05c0 .62-.22 1.22-.62 1.7l-1.28 1.53c-.97 1.16-.14 2.92 1.37 2.92h12.06c1.51 0 2.34-1.76 1.37-2.92l-1.28-1.53a2.65 2.65 0 0 1-.62-1.7V9A5.5 5.5 0 0 0 12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19.3a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="notif-bell__badge" id="notifBellBadge" style="display:none;">0</span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <div class="notif-panel__header">
+              <h4>Bildirişlər</h4>
+              <button type="button" class="notif-panel__clear" id="notifClearAll">Hamısını təmizlə</button>
+            </div>
+            <div class="notif-panel__list" id="notifList"></div>
+            <p class="notif-panel__empty" id="notifEmpty">Hələ bildiriş yoxdur</p>
+          </div>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="Ayarlar" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19.5a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.04-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H4.5a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.04 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H10.6a1.7 1.7 0 0 0 1.04-1.56V4.5a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V10.6a1.7 1.7 0 0 0 1.56 1.04H19.5a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.04Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ CHAT ============ -->
+    <main class="chat" id="chat" aria-live="polite">
+      <div class="chat__inner" id="chatInner">
+        <!-- messages injected here by script.js -->
+      </div>
+    </main>
+
+    <!-- ============ COMPOSER ============ -->
+    <footer class="composer">
+      <div class="admin-plan-switch" id="adminPlanSwitch" style="display:none;">
+        <span class="admin-plan-switch__label">Admin — istifadə ediləcək paket:</span>
+        <div class="admin-plan-switch__pills" id="adminPlanPills">
+          <button type="button" class="admin-plan-pill" data-admin-plan="okush">Okush</button>
+          <button type="button" class="admin-plan-pill" data-admin-plan="rosh">Rosh</button>
+          <button type="button" class="admin-plan-pill" data-admin-plan="bvero">BVERO</button>
+          <button type="button" class="admin-plan-pill" data-admin-plan="unlimited">Limitsiz</button>
+        </div>
+      </div>
+      <div class="dev-files-chips" id="devFilesChips" hidden></div>
+      <form class="composer__bar" id="composerForm">
+        <button type="button" class="icon-btn composer__attach" id="scrollBottomBtn" title="Aşağı sürüşdür" aria-label="Aşağı sürüşdür">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn composer__filebtn" id="devFileAttachBtn" title="Fayl(lar) yüklə (Proqramçı Rejimi)" aria-label="Fayl yüklə">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21.4 11.5 12.6 20.3a5 5 0 0 1-7.1-7.1l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-2.8-2.8l8-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input type="file" id="devFileInput" multiple hidden accept=".html,.htm,.css,.scss,.js,.jsx,.mjs,.ts,.tsx,.json,.py,.php,.vue,.svelte,.md,.yml,.yaml,.sql,.txt">
+
+        <textarea
+          id="messageInput"
+          class="composer__input"
+          placeholder="Allote-a yaz…"
+          rows="1"
+          autocomplete="off"
+          maxlength="4000"
+        ></textarea>
+
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Göndər">
+          <svg viewBox="0 0 24 24" fill="none" class="send-icon"><path d="M4.5 12 20 4.5 15 12l5 7.5L4.5 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" class="loader-icon"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="40 60"/></svg>
+        </button>
+      </form>
+      <p class="composer__hint">Allote AI səhv edə bilər — vacib məlumatları yoxlamağı unutma.</p>
+    </footer>
+  </div>
+
+</div>
+
+<!-- ============ MEMORY TOAST ============ -->
+<div class="memory-toast" id="memoryToast"></div>
+
+<!-- ============ MEMORY DASHBOARD MODAL ============ -->
+<div class="modal-overlay" id="memoryOverlay">
+  <div class="modal memory-modal" role="dialog" aria-label="Yaddaş Paneli">
+    <div class="modal__header">
+      <div class="mem-header__title">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Yaddaş Paneli</h3>
+      </div>
+      <button class="icon-btn" id="closeMemory" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="mem-stats" id="memStats"></div>
+
+    <div class="mem-toolbar">
+      <div class="mem-search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="text" id="memSearch" placeholder="Xatirələrdə axtar…" autocomplete="off">
+      </div>
+      <select id="memSort" class="mem-select">
+        <option value="importance">Vacibliyə görə</option>
+        <option value="recent">Ən son yenilənən</option>
+        <option value="confidence">Əminliyə görə</option>
+        <option value="alpha">Əlifba sırası</option>
+      </select>
+      <div class="mem-view-toggle">
+        <button class="mem-view-btn is-active" id="memViewGrid" title="Şəbəkə görünüşü" aria-label="Şəbəkə görünüşü">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button class="mem-view-btn" id="memViewTimeline" title="Zaman xətti" aria-label="Zaman xətti">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mem-chips" id="memChips"></div>
+
+    <div class="mem-body mem-body--grid" id="memBody"></div>
+
+    <div class="mem-footer">
+      <button class="mem-mini-btn" id="memAddBtn">+ Yeni xatirə</button>
+      <div class="mem-footer__right">
+        <input type="file" id="memImportInput" accept="application/json" hidden>
+        <button class="mem-mini-btn mem-mini-btn--ghost" id="memImportBtn">İdxal et</button>
+        <button class="mem-mini-btn mem-mini-btn--ghost" id="memExport">İxrac et</button>
+        <button class="mem-mini-btn mem-mini-btn--danger" id="memClearAll">Hamısını sil</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal settings-modal" role="dialog" aria-label="Ayarlar">
+    <div class="modal__header">
+      <h3>Ayarlar</h3>
+      <button class="icon-btn" id="closeSettings" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="settings-section__head">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18c1.4 0 1.9-1 1.4-2.1-.3-.7.1-1.5.9-1.5h1.6c1.9 0 3-2.3 1.8-3.8-.5-.7 0-1.6.8-1.6H19a1.6 1.6 0 0 0 1.4-2.4A9 9 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.2" cy="10.5" r=".9" fill="currentColor"/><circle cx="12" cy="7.5" r=".9" fill="currentColor"/><circle cx="15.6" cy="10" r=".9" fill="currentColor"/></svg>
+        <h4>Tema</h4>
+      </div>
+      <div class="theme-grid">
+        <button type="button" class="theme-card" data-theme-btn="dark" title="Qaranlıq — standart, göz üçün rahat gecə teması">
+          <span class="theme-card__preview theme-preview--dark"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Qaranlıq</span>
+          <span class="theme-card__desc">Standart gecə teması</span>
+        </button>
+        <button type="button" class="theme-card" data-theme-btn="light" title="Açıq — gündüz üçün parlaq, təmiz interfeys">
+          <span class="theme-card__preview theme-preview--light"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Açıq</span>
+          <span class="theme-card__desc">Gündüz üçün təmiz görünüş</span>
+        </button>
+        <button type="button" class="theme-card" data-theme-btn="aurora" title="Aurora — mavi-çəhrayı işıq oyunu">
+          <span class="theme-card__preview theme-preview--aurora"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Aurora</span>
+          <span class="theme-card__desc">Mavi-çəhrayı işıq oyunu</span>
+        </button>
+        <button type="button" class="theme-card" data-theme-btn="soft" title="Yumşaq — çəhrayı-lavanda, yumşaq ton">
+          <span class="theme-card__preview theme-preview--soft"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Yumşaq</span>
+          <span class="theme-card__desc">Yumşaq, sakit tonlar</span>
+        </button>
+        <button type="button" class="theme-card" data-theme-btn="cyber" title="Cyber Neon — futuristik, neon narıncı və cyan işıqlı kibertexnoloji tema">
+          <span class="theme-card__preview theme-preview--cyber"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Cyber Neon</span>
+          <span class="theme-card__desc">Neon narıncı + cyan, futuristik</span>
+        </button>
+        <button type="button" class="theme-card" data-theme-btn="solar" title="Solar Horizon — gündoğuşundan ilhamlı isti, lüks tema">
+          <span class="theme-card__preview theme-preview--solar"></span>
+          <span class="theme-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="theme-card__label">Solar Horizon</span>
+          <span class="theme-card__desc">İsti gündoğuşu, lüks tonlar</span>
+        </button>
+      </div>
+
+      <hr class="modal__divider">
+
+      <div class="settings-section__head settings-tools__heading">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a3.6 3.6 0 0 0-4.9 4.3l-6.6 6.6a1.8 1.8 0 0 0 2.5 2.5l6.6-6.6a3.6 3.6 0 0 0 4.3-4.9l-2.4 2.4-2-.5-.5-2 2.4-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h4>Alətlər</h4>
+      </div>
+      <div class="settings-tools" id="settingsTools">
+        <button type="button" class="settings-tools__btn" id="settingsToolDevMode">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4.2 4 4.2 4M15.5 8l4.2 4-4.2 4M13.2 5.5l-2.4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Proqramçı Rejimi
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolFav">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Favorit Kodlar
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolPlans">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M18.4 5.6l-2.3 2.3M7.9 16.1l-2.3 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/></svg>
+          Kod Paketləri
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolMarket">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5 5.6 4h12.8L20 8.5M4 8.5h16M4 8.5 4.9 19a1.6 1.6 0 0 0 1.6 1.5h11a1.6 1.6 0 0 0 1.6-1.5l.9-10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Market
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolMemory">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 15v2.2M14.5 15v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Yaddaş Paneli
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolSound">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4v-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path id="soundWaveIcon" d="M15.5 9c1 1 1 5 0 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="settingsToolSoundLabel">Səs effektləri</span>
+        </button>
+        <button type="button" class="settings-tools__btn" id="settingsToolClear">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 .7 12a2 2 0 0 0 2 1.9h4.6a2 2 0 0 0 2-1.9L17 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Bu söhbəti təmizlə
+        </button>
+      </div>
+
+      <hr class="modal__divider settings-tools__divider" id="settingsToolsDivider">
+
+      <hr class="modal__divider">
+
+      <div class="settings-section__head">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h4>Hesab</h4>
+      </div>
+      <p class="modal__hint">Hesab yaradıb daxil olsan, tema/yaddaş/söhbətlərin bu brauzerdə hesabına bağlı qalır və silinmir.</p>
+      <button class="mem-mini-btn" id="acctOpenFromMemory">Hesab paneli</button>
+
+      <hr class="modal__divider">
+
+      <div class="settings-section__head">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 .7 12a2 2 0 0 0 2 1.9h4.6a2 2 0 0 0 2-1.9L17 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Söhbətlər</h4>
+      </div>
+      <button class="danger-btn" id="deleteAllChats">Bütün söhbətləri sil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CODE FAVORITES MODAL ============ -->
+<div class="modal-overlay" id="codeFavOverlay">
+  <div class="modal codefav-modal" role="dialog" aria-label="Favorit Kodlar">
+    <div class="modal__header">
+      <div class="mem-header__title">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h3>Favorit Kodlar</h3>
+      </div>
+      <button class="icon-btn" id="closeCodeFav" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body codefav-body-wrap">
+      <p class="modal__hint">Bəyəndiyin kod bloklarının üstündəki ⭐ düyməsinə bassan, buraya, brauzerinə daimi yadda saxlanılır.</p>
+      <div class="codefav-body" id="codeFavBody"></div>
+    </div>
+    <div class="mem-footer">
+      <span></span>
+      <div class="mem-footer__right">
+        <button class="mem-mini-btn mem-mini-btn--danger" id="codeFavClearAll">Hamısını sil</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KOD PAKETLƏRİ + PROMOKOD ÇARXI MODAL ============ -->
+<div class="modal-overlay" id="codePlansOverlay">
+  <div class="modal plans-modal" role="dialog" aria-label="Kod Paketləri">
+    <div class="modal__header">
+      <div class="mem-header__title">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M18.4 5.6l-2.3 2.3M7.9 16.1l-2.3 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Kod Paketləri</h3>
+      </div>
+      <button class="icon-btn" id="closeCodePlans" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body plans-body">
+      <p class="modal__hint">Bu paketlər yalnız <strong>/kod</strong> əmri ilə kod yazdıranda tətbiq olunur — normal söhbətə təsir etmir.</p>
+
+      <div class="plan-grid" id="planGrid"></div>
+
+      <hr class="modal__divider">
+
+      <h4>Promokod</h4>
+      <p class="modal__hint">Hər gün fərqli bir promokod aktivdir. Onu daxil et və Bəxt Çarxını çevir — Allote Rosh, Allote BVERO və ya limitsiz istifadə şansı qazana bilərsən.</p>
+      <div class="promo-form">
+        <input type="text" id="promoCodeInput" class="auth-input promo-input" placeholder="Promokodu bura yaz…" autocomplete="off">
+        <button type="button" class="mem-mini-btn" id="promoRedeemBtn">Fəallaşdır</button>
+      </div>
+      <p class="promo-msg" id="promoMsg"></p>
+
+      <div class="wheel-wrap" id="wheelWrap">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 300 300" aria-hidden="true"></svg>
+          <div class="wheel-hub" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <button type="button" class="new-chat-btn wheel-spin-btn" id="wheelSpinBtn" disabled>Çarxı Çevir</button>
+      </div>
+
+      <div class="wheel-result" id="wheelResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MARKET (ALLOTEIUM) MODAL ============ -->
+<div class="modal-overlay" id="marketOverlay">
+  <div class="modal market-modal" role="dialog" aria-label="Market">
+    <div class="modal__header">
+      <div class="mem-header__title">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M4 8.5 5.6 4h12.8L20 8.5M4 8.5h16M4 8.5 4.9 19a1.6 1.6 0 0 0 1.6 1.5h11a1.6 1.6 0 0 0 1.6-1.5l.9-10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Market</h3>
+      </div>
+      <button class="icon-btn" id="closeMarket" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body market-body">
+      <p class="modal__hint">Alloteium — Allote AI-nin özəl valyutasıdır. Gündəlik hədiyyə ilə qazan, aşağıdakı paketləri onunla al.</p>
+
+      <div class="market-balance">
+        <span class="market-balance__icon" id="marketBalanceIcon"></span>
+        <div class="market-balance__info">
+          <span class="market-balance__num" id="marketBalanceNum">0</span>
+          <span class="market-balance__label">Alloteium</span>
+        </div>
+        <button type="button" class="mem-mini-btn market-daily-btn" id="marketDailyBtn">🎁 Gündəlik hədiyyəni al</button>
+      </div>
+
+      <p class="promo-msg" id="marketMsg"></p>
+
+      <hr class="modal__divider">
+      <h4>Paketlər</h4>
+      <div class="market-grid" id="marketGrid"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ GİZLİ ADMİN PANELİ (bugünkü/sabahkı promokod) ============
+     Açılış: Allote loqosuna/adına 5 dəfə tez-tez klik, ya da Ctrl+Shift+K ------->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal admin-modal" role="dialog" aria-label="Admin Promokod Paneli">
+    <div class="modal__header">
+      <div class="mem-header__title">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Admin — Promokod Paneli</h3>
+      </div>
+      <button class="icon-btn" id="closeAdmin" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__hint">Bu panel gizlidir — yalnız sən (loqoya 5 klik / Ctrl+Shift+K) buraya çata bilərsən. Kodlar hər gün gecə 00:00-da (cihazın yerli vaxtına görə) avtomatik dəyişir.</p>
+
+      <div class="admin-code-row">
+        <span class="admin-code-label">Bugünkü kod</span>
+        <span class="admin-code-value" id="adminTodayCode">—</span>
+        <button type="button" class="mem-mini-btn" id="adminCopyToday">Kopyala</button>
+      </div>
+      <div class="admin-code-row">
+        <span class="admin-code-label">Sabahkı kod</span>
+        <span class="admin-code-value" id="adminTomorrowCode">—</span>
+        <button type="button" class="mem-mini-btn" id="adminCopyTomorrow">Kopyala</button>
+      </div>
+
+      <hr class="modal__divider">
+      <p class="modal__hint">Kodları sıfırdan dəyişmək istəsən, <code>index.html</code>-dəki <code>PROMO_CODE_SEED</code> sözünü dəyişdir — bütün günlərin kodları dərhal tamam fərqli olacaq.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal auth-modal" role="dialog" aria-label="Hesab">
+    <div class="modal__header">
+      <h3>Hesab</h3>
+      <button class="icon-btn" id="closeAuth" aria-label="Bağla">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="auth-tabs">
+        <button class="auth-tab is-active" id="authTabLogin" type="button">Daxil ol</button>
+        <button class="auth-tab" id="authTabRegister" type="button">Hesab yarat</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label class="auth-label">İstifadəçi adı
+          <input type="text" id="authUsername" class="auth-input" autocomplete="username" placeholder="məs: rasul" required>
+        </label>
+        <label class="auth-label">Şifrə
+          <input type="password" id="authPassword" class="auth-input" autocomplete="current-password" placeholder="••••••" required>
+        </label>
+        <p class="auth-error" id="authError"></p>
+        <button type="submit" class="new-chat-btn auth-submit" id="authSubmitBtn">Daxil ol</button>
+      </form>
+      <p class="auth-note">Davam etmək üçün hesab yaratmaq və ya daxil olmaq mütləqdir. Qeyd: hesab bu cihaz/brauzerdə lokal saxlanılır — başqa cihazda görünməyəcək.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GÜNDƏLİK PROMOKOD POPUP (hər gün ilk giriş) ============ -->
+<div class="modal-overlay" id="dailyPromoOverlay">
+  <div class="modal daily-promo-modal" role="dialog" aria-label="Bugünkü Promokod">
+    <div class="daily-promo__glow" aria-hidden="true"></div>
+    <button class="icon-btn daily-promo-close" id="closeDailyPromo" aria-label="Bağla">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="daily-promo__body">
+      <div class="daily-promo__icon" aria-hidden="true">🎁</div>
+      <h3 class="daily-promo__title">Bugünkü Promokodun Hazırdır!</h3>
+      <p class="daily-promo__hint" id="dailyPromoHint">Aşağıdakı kodu <strong>Kod Paketləri</strong> panelindəki Bəxt Çarxına daxil et — Allote Rosh, Allote BVERO və ya tam limitsiz giriş qazana bilərsən. Kod yalnız <strong>bu gün</strong> və <strong>bir dəfə</strong> keçərlidir!</p>
+      <div class="daily-promo__code" id="dailyPromoCode">ALLOTE-XXXXXX</div>
+      <div class="daily-promo__actions">
+        <button type="button" class="mem-mini-btn" id="dailyPromoCopyBtn">Kopyala</button>
+        <button type="button" class="new-chat-btn daily-promo__go" id="dailyPromoGoBtn">Bəxt Çarxına keç →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Config artıq index.html-in içindədir (ayrı fayl deyil) —
+  // beləliklə "config.js yüklənmədi" problemi mümkün deyil.
+  const ALLOTE_CONFIG = {
+    // 🔑 Groq API açarını bura yaz
+    // TƏHLÜKƏSİZLİK: köhnə açar burada açıq şəkildə yazılmışdı (hər kəs "View Source" ilə görə bilərdi).
+    // Onu Groq panelindən LƏĞV EDİN və açarı buraya birbaşa yazmaq əvəzinə öz backend serverinizdən keçirin.
+    GROQ_API_KEY: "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",
+
+    // 🧠 İstifadə olunacaq model
+    GROQ_MODEL: "openai/gpt-oss-120b",
+
+    // 🎟️ Bəxt Çarxını açan promokod artıq AVTOMATİK, HƏR GÜN dəyişir — bunu sən özün
+    // yazmırsan, sadəcə aşağıdakı "seed" sözünü müəyyən edirsən (istədiyin vaxt dəyişə bilərsən,
+    // dəyişən kimi bütün günlərin kodları tamam fərqli olacaq).
+    // Bugünkü/sabahkı kodu görmək üçün: Allote loqosuna/adına 5 dəfə tez-tez klikləgə,
+    // ya da klaviaturada Ctrl+Shift+K bas — gizli Admin paneli açılacaq.
+    PROMO_CODE_SEED: "allote-gizli-seed-2026",
+
+    // ✍️ Allote AI-nin xarakteri / sistem təlimatı
+    SYSTEM_PROMPT:
+      "Sən Allote AI-san — Rəsul Bayramov tərəfindən yaradılmış, Azərbaycan dilində səmimi, " +
+      "köməkçi və bir az zarafatcıl süni intellektsən. Cavablarını qısa, aydın və dostyana " +
+      "şəkildə ver. Lazım olduqda başlıqlardan və siyahılardan istifadə et, amma həddindən " +
+      "artıq uzatma.",
+  };
+</script>
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="app_bundle.js?v=1"></script>
+</body>
+</html>

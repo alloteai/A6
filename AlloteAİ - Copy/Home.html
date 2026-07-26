@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allote AI — Azərbaycan dilində süni intellekt köməkçisi</title>
+<meta name="description" content="Allote AI — sürətli, ağıllı və tam Azərbaycan dilində danışan süni intellekt köməkçin. Kod yaz, sual ver, yaddaş saxla, hədiyyələr qazan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Home.css">
+</head>
+<body>
+<!-- ============ SAYT GİRİŞ VİDEOSU (tam ekran) ============ -->
+<div class="site-intro" id="siteIntro">
+  <div class="site-intro__grid"></div>
+  <div class="site-intro__particles" id="siteIntroParticles"></div>
+
+  <video class="site-intro__video" id="siteIntroVideo" src="allote-ai-intro.mp4" playsinline preload="auto"></video>
+  <div class="site-intro__vignette"></div>
+  <div class="site-intro__scan"></div>
+  <div class="site-intro__brand"><span class="site-intro__brand-dot"></span>Allote <em>AI</em></div>
+
+  <div class="site-intro__loading" id="siteIntroLoading">
+    <div class="site-intro__spinner"></div>
+    <span>Yüklənir…</span>
+  </div>
+
+  <div class="site-intro__tap" id="siteIntroTap">
+    <div class="site-intro__tap-ring"><div class="site-intro__tap-dot"></div></div>
+    <span class="site-intro__tap-text">Davam etmək üçün ekrana toxunun</span>
+  </div>
+
+  <button class="site-intro__skip" id="siteIntroSkip" type="button">Keç →</button>
+</div>
+<script>
+(function(){
+  var overlay = document.getElementById('siteIntro');
+  if (!overlay) return;
+  var video = document.getElementById('siteIntroVideo');
+  var loading = document.getElementById('siteIntroLoading');
+  var particlesEl = document.getElementById('siteIntroParticles');
+  var skipBtn = document.getElementById('siteIntroSkip');
+  var tapPrompt = document.getElementById('siteIntroTap');
+
+  // Əgər istifadəçi saytın öz içindən (məs. Allote AI-dan "Ana Səhifəyə qayıt")
+  // linkə klikləyərək gəlibsə, artıq bir "jest" verilib — toxunma mesajı
+  // göstərmədən intronu birbaşa səsli başladırıq.
+  var cameFromSite = false;
+  try{
+    cameFromSite = !!document.referrer && document.referrer.indexOf(location.origin) === 0;
+  }catch(e){}
+  if (cameFromSite) tapPrompt.classList.add('is-hidden');
+
+  document.documentElement.style.overflow = 'hidden';
+
+  // Səs həmişə açıq olsun
+  video.muted = false;
+  video.volume = 1;
+
+  var colors = ['#7c5cff', '#00e0c6', '#ff7a45'];
+  for (var i = 0; i < 24; i++){
+    var p = document.createElement('span');
+    var angle = Math.random() * Math.PI * 2;
+    var dist = 180 + Math.random() * 260;
+    var x = Math.cos(angle) * dist;
+    var y = Math.sin(angle) * dist;
+    p.style.setProperty('--fly', 'translate(' + x + 'px, ' + y + 'px)');
+    p.style.left = '50%';
+    p.style.top = '46%';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.style.color = colors[i % 3];
+    particlesEl.appendChild(p);
+  }
+
+  var closed = false;
+  var started = false;
+  var safety = null;
+
+  function finish(){
+    if (closed) return;
+    closed = true;
+    overlay.classList.add('is-fading');
+    document.documentElement.style.overflow = '';
+    window.dispatchEvent(new CustomEvent('allote:introEnded'));
+    setTimeout(function(){
+      overlay.classList.add('is-done');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 950);
+  }
+
+  video.addEventListener('loadeddata', function(){
+    loading.classList.add('is-hidden');
+    video.classList.add('is-ready');
+  });
+
+  video.addEventListener('ended', function(){
+    clearTimeout(safety);
+    finish();
+  });
+
+  video.addEventListener('error', function(){
+    clearTimeout(safety);
+    finish();
+  });
+
+  // İstifadəçi ekrana toxunana/klikləyənə qədər video başlamır —
+  // bu, brauzerlərin "səsli avtomatik oxutma" qadağasını keç, çünki
+  // toxunuş özü "istifadəçi jesti" sayılır və səs həmişə açıq gələcək.
+  function startPlayback(){
+    if (started) return;
+    started = true;
+    tapPrompt.classList.add('is-hidden');
+    video.muted = false;
+    video.volume = 1;
+    var p = video.play();
+    if (p && p.catch){
+      p.catch(function(){
+        // Sessiz fallback (mesaj göstərmədən) — ilk toxunuşda səsli davam et.
+        var retry = function(){ video.muted = false; video.play().catch(function(){}); };
+        document.addEventListener('click', retry, { once:true });
+        document.addEventListener('touchstart', retry, { once:true });
+      });
+    }
+    safety = setTimeout(finish, 12000);
+    setTimeout(function(){ skipBtn.classList.add('is-visible'); }, 2500);
+  }
+
+  if (cameFromSite){
+    // Artıq jest verilib — toxunma mesajı olmadan birbaşa başlat.
+    startPlayback();
+  } else {
+    tapPrompt.addEventListener('click', startPlayback);
+    tapPrompt.addEventListener('touchstart', startPlayback, { passive:true });
+  }
+
+  skipBtn.addEventListener('click', function(){
+    clearTimeout(safety);
+    finish();
+  });
+})();
+</script>
+<div class="field"></div>
+<div class="grid-fx"></div>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__brand nav__brand--orbit">
+      <div class="orbit" id="orbitMenu">
+        <a href="#home" class="orbit__core" aria-label="Ana səhifə">
+          <img src="menu.jpg" alt="Allote AI loqo" class="nav__logo">
+        </a>
+        <div class="orbit__ring" aria-hidden="true">
+          <a href="#features" class="orbit__btn" style="--i:0" title="Xüsusiyyətlər" aria-label="Xüsusiyyətlər">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H7l-3 3V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="orbit__btn" style="--i:1" title="Necə işləyir" aria-label="Necə işləyir">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#experience" class="orbit__btn" style="--i:2" title="Təcrübə" aria-label="Təcrübə">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#founder" class="orbit__btn" style="--i:3" title="Yaradıcı" aria-label="Yaradıcı">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1.4-3.6 4.2-5.4 7-5.4S18.6 16.4 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="#home" class="nav__title-link"><span class="nav__title">Allote <em>AI</em></span></a>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#home">Ana Səhifə</a></li>
+      <li><a href="#weather">Hava</a></li>
+      <li><a href="#features">Xüsusiyyətlər</a></li>
+      <li><a href="#how">Necə işləyir</a></li>
+      <li><a href="#experience">Təcrübə</a></li>
+      <li><a href="#founder">Yaradıcı</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="index.html" class="btn btn--cta">
+        Allote AI-ya keç
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav__burger" id="burgerBtn" aria-label="Menyunu aç" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mnav" id="mNav">
+  <a href="#home">Ana Səhifə</a>
+  <a href="#weather">Hava</a>
+  <a href="#features">Xüsusiyyətlər</a>
+  <a href="#how">Necə işləyir</a>
+  <a href="#experience">Təcrübə</a>
+  <a href="#founder">Yaradıcı</a>
+  <a href="index.html" class="mnav__cta">Allote AI-ya keç →</a>
+</div>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="circuit-bg" aria-hidden="true">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <path class="c-p1 circuit-draw" d="M480 20 L360 20 L360 90 L300 90 L300 150 L230 150 L230 210"/>
+        <path class="c-p2 circuit-draw d2" d="M500 130 L420 130 L420 200 L380 200 L380 260 L320 260 L320 320"/>
+        <path class="c-p3 circuit-draw d3" d="M470 260 L470 330 L410 330 L410 380 L350 380 L350 430"/>
+        <circle class="node" cx="230" cy="210" r="4" style="animation-delay:2.2s"/>
+        <circle class="node" cx="320" cy="320" r="4" style="animation-delay:2.5s"/>
+        <circle class="node" cx="350" cy="430" r="4" style="animation-delay:2.8s"/>
+        <circle class="node" cx="360" cy="90" r="3" style="animation-delay:1.3s"/>
+        <circle class="node" cx="420" cy="200" r="3" style="animation-delay:1.6s"/>
+      </svg>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__content">
+        <span class="eyebrow reveal"><span class="eyebrow__dot"></span>Yeni nəsil AI köməkçi — tam Azərbaycan dilində</span>
+
+        <h1 class="hero__title reveal">
+          Süni intellekt indi<br>
+          <span class="grad-text">azərbaycanca danışır</span>
+        </h1>
+
+        <p class="hero__sub reveal">
+          Allote AI — sənin fikirlərini kodlaşdıran, suallarına cavab verən və işini
+          asanlaşdıran ağıllı köməkçindir. Ana dilində, tərəddüdsüz və tanış tərzdə
+          danışan bir süni intellektlə tanış ol — tərcümə itkisi olmadan, birbaşa anlaşma.
+        </p>
+
+        <div class="tip reveal" id="dailyTip">
+          <span class="tip__icon">💡</span>
+          <span class="tip__label">Günün AI məsləhəti:</span>
+          <span class="tip__text" id="tipText">Yüklənir…</span>
+        </div>
+
+        <div class="hero__actions reveal">
+          <a href="index.html" class="btn btn--primary">
+            Allote AI-ya keç
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn--ghost">Necə işləyir?</a>
+        </div>
+
+        <div class="hero__stats reveal">
+          <div class="stat">
+            <span class="stat__num" data-count="24" data-suffix="/7">0</span>
+            <span class="stat__label">fasiləsiz aktivlik, gecə-gündüz əlçatan</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="6" data-suffix="+">0</span>
+            <span class="stat__label">əsas modul: söhbət, kod, yaddaş, market və s.</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="100" data-suffix="%">0</span>
+            <span class="stat__label">Azərbaycan dilində, süni tərcümə yox</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="chatcard__glow" aria-hidden="true"></div>
+        <div class="chatcard">
+          <div class="chatcard__head">
+            <div class="chatcard__dots"><span></span><span></span><span></span></div>
+            <span class="chatcard__title">Allote AI · söhbət</span>
+            <span class="chatcard__live">canlı</span>
+          </div>
+          <div class="chatcard__body" id="chatBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MİNİ OYUN ================= -->
+  <section class="section game-sec" id="minigame">
+    <div class="wrap">
+      <div class="section__eyebrow">Mini Oyun</div>
+      <h2 class="section__title reveal">Allote loqosunu <span class="grad-text">maneələrdən keçir</span></h2>
+      <p class="section__sub reveal">Sıçra, maneələrə toxunma — oyun sonsuz davam edir. Xəta etsən, loqo partlayar və 3 saniyəyə yenidən başlayar.</p>
+
+      <div class="game reveal" id="gameWrap">
+        <div class="game__frame" id="gameFrame">
+          <canvas id="gameCanvas" aria-label="Allote AI mini oyunu — maneələrdən qaçış" role="img"></canvas>
+
+          <div class="game__vignette" aria-hidden="true"></div>
+
+          <div class="game__overlay" id="gameOverlay" aria-hidden="true">
+            <div class="game__overlay-inner">
+              <div class="game__boom-icon" aria-hidden="true">💥</div>
+              <div class="game__overlay-title">Partladı!</div>
+              <div class="game__respawn">Yenidən başlayır: <span class="game__countdown" id="gameCountdown">3</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="game__hint" id="gameHint">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Sıçramaq üçün <kbd>Space</kbd> / <kbd>↑</kbd> — yaxud ekrana toxun
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack">
+      <span>Kod yazır</span><span>Mətn redaktə edir</span><span>Fikir üretir</span><span>Sual-cavab verir</span><span>Sənədləri təhlil edir</span><span>Tərcümə edir</span><span>Layihə planlaşdırır</span><span>Alqoritm izah edir</span>
+    </div>
+  </div>
+
+  <!-- ================= AI ŞƏHƏRİ ================= -->
+  <section class="section aicity-sec" id="aicity">
+    <div class="wrap">
+      <div class="section__eyebrow">AI Şəhəri</div>
+      <h2 class="section__title reveal">Balaca, futuristik bir <span class="grad-text">şəhərə xoş gəldin</span></h2>
+      <p class="section__sub reveal">
+        Allote AI-nin hər gücü — burada bir binadır. Üstünə klikləyəndə qapılar açılır
+        və sən birbaşa onun içinə addımlayırsan.
+      </p>
+
+      <div class="aicity reveal" id="aicityWrap">
+        <div class="aicity__sky" aria-hidden="true">
+          <span class="aicity__moon"></span>
+          <span class="aicity__drone aicity__drone--a"></span>
+          <span class="aicity__drone aicity__drone--b"></span>
+          <span class="aicity__drone aicity__drone--c"></span>
+        </div>
+
+        <svg class="aicity__scene" id="aicityScene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="AI Şəhəri — bina seçimi">
+          <defs>
+            <linearGradient id="gradP1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a2f78"/><stop offset="1" stop-color="#1a1530"/>
+            </linearGradient>
+            <linearGradient id="gradP2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0f4d47"/><stop offset="1" stop-color="#0a1f1e"/>
+            </linearGradient>
+            <linearGradient id="gradP3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6b3a20"/><stop offset="1" stop-color="#241612"/>
+            </linearGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#12141f"/><stop offset="1" stop-color="#06060b"/>
+            </linearGradient>
+            <filter id="cityGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="14" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- ground -->
+          <rect x="0" y="538" width="1200" height="62" fill="url(#groundGrad)" class="aicity__ground"/>
+          <line x1="0" y1="538.5" x2="1200" y2="538.5" class="aicity__groundline"/>
+          <g class="aicity__lamps">
+            <g transform="translate(190,538)"><rect x="-2" y="-58" width="4" height="58" class="aicity__lamppost"/><circle cx="0" cy="-58" r="6" class="aicity__lampglow"/></g>
+            <g transform="translate(360,538)"><rect x="-2" y="-58" width="4" height="58" class="aicity__lamppost"/><circle cx="0" cy="-58" r="6" class="aicity__lampglow"/></g>
+            <g transform="translate(555,538)"><rect x="-2" y="-58" width="4" height="58" class="aicity__lamppost"/><circle cx="0" cy="-58" r="6" class="aicity__lampglow"/></g>
+            <g transform="translate(725,538)"><rect x="-2" y="-58" width="4" height="58" class="aicity__lamppost"/><circle cx="0" cy="-58" r="6" class="aicity__lampglow"/></g>
+            <g transform="translate(900,538)"><rect x="-2" y="-58" width="4" height="58" class="aicity__lamppost"/><circle cx="0" cy="-58" r="6" class="aicity__lampglow"/></g>
+          </g>
+
+          <!-- ============ CHAT ============ -->
+          <g class="aicity__building" data-building="chat" data-x="40" data-top="240" data-w="150" data-h="300" data-sign-y="300" tabindex="0" role="button" aria-label="Chat binası — daxil olmaq üçün klikləyin, canlı süni intellekt söhbəti">
+            <ellipse class="aicity__shadow" cx="115" cy="544" rx="88" ry="10"/>
+            <rect class="aicity__glow aicity__glow--p1" x="40" y="240" width="150" height="300" rx="10" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p1" x="40" y="240" width="150" height="300" rx="10" fill="url(#gradP1)"/>
+            <rect class="aicity__roofcap aicity__roofcap--p1" x="46" y="230" width="138" height="14" rx="4"/>
+            <line class="aicity__antenna" x1="115" y1="230" x2="115" y2="204"/>
+            <circle class="aicity__antenna-dot" cx="115" cy="200" r="5"/>
+            <g class="aicity__windows" data-cols="4" data-rows="7"></g>
+            <g class="aicity__sign" transform="translate(115,300)">
+              <rect class="aicity__signplate" x="-46" y="-25" width="92" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🏢</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">CHAT</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="96" y="464" width="38" height="76" rx="4"/>
+              <rect class="aicity__doorlight" x="98" y="470" width="34" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="98" y="470" width="17" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="115" y="470" width="17" height="70"/>
+            </g>
+          </g>
+
+          <!-- ============ IMAGE ============ -->
+          <g class="aicity__building" data-building="image" data-x="210" data-top="290" data-w="145" data-h="250" data-sign-y="345" tabindex="0" role="button" aria-label="Image binası — daxil olmaq üçün klikləyin, şəkil yaratma studiyası">
+            <ellipse class="aicity__shadow" cx="282" cy="544" rx="85" ry="10"/>
+            <rect class="aicity__glow aicity__glow--p2" x="210" y="290" width="145" height="250" rx="10" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p2" x="210" y="290" width="145" height="250" rx="10" fill="url(#gradP2)"/>
+            <path class="aicity__roofcap aicity__roofcap--p2" d="M216 290 L216 268 L349 268 L349 290 L330 290 L330 278 L235 278 L235 290 Z"/>
+            <circle class="aicity__aperture" cx="282.5" cy="252" r="14"/>
+            <circle class="aicity__aperture-in" cx="282.5" cy="252" r="6"/>
+            <g class="aicity__windows" data-cols="4" data-rows="5"></g>
+            <g class="aicity__sign" transform="translate(282.5,345)">
+              <rect class="aicity__signplate" x="-48" y="-25" width="96" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🏬</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">IMAGE</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="263.5" y="464" width="38" height="76" rx="4"/>
+              <rect class="aicity__doorlight" x="265.5" y="470" width="34" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="265.5" y="470" width="17" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="282.5" y="470" width="17" height="70"/>
+            </g>
+          </g>
+
+          <!-- ============ MEMORY ============ -->
+          <g class="aicity__building" data-building="memory" data-x="375" data-top="190" data-w="175" data-h="350" data-sign-y="260" tabindex="0" role="button" aria-label="Memory binası — daxil olmaq üçün klikləyin, uzunmüddətli yaddaş">
+            <ellipse class="aicity__shadow" cx="462.5" cy="544" rx="95" ry="11"/>
+            <rect class="aicity__glow aicity__glow--p1" x="375" y="190" width="175" height="350" rx="8" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p1" x="375" y="190" width="175" height="350" rx="8" fill="url(#gradP1)"/>
+            <path class="aicity__roofcap aicity__roofcap--p3" d="M370 190 L462.5 156 L555 190 Z"/>
+            <g class="aicity__columns">
+              <rect x="392" y="198" width="8" height="342"/><rect x="422" y="198" width="8" height="342"/>
+              <rect x="459" y="198" width="8" height="342"/><rect x="496" y="198" width="8" height="342"/>
+              <rect x="526" y="198" width="8" height="342"/>
+            </g>
+            <g class="aicity__sign" transform="translate(462.5,260)">
+              <rect class="aicity__signplate" x="-52" y="-25" width="104" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🏛</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">MEMORY</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="443.5" y="462" width="38" height="78" rx="4"/>
+              <rect class="aicity__doorlight" x="445.5" y="468" width="34" height="72"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="445.5" y="468" width="17" height="72"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="462.5" y="468" width="17" height="72"/>
+            </g>
+          </g>
+
+          <!-- ============ PET ============ -->
+          <g class="aicity__building" data-building="pet" data-x="570" data-top="330" data-w="150" data-h="210" data-sign-y="378" tabindex="0" role="button" aria-label="Pet binası — daxil olmaq üçün klikləyin, AI ev heyvanı">
+            <ellipse class="aicity__shadow" cx="645" cy="544" rx="88" ry="10"/>
+            <rect class="aicity__glow aicity__glow--p3" x="570" y="330" width="150" height="210" rx="26" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p3" x="570" y="330" width="150" height="210" rx="26" fill="url(#gradP3)"/>
+            <path class="aicity__roofcap aicity__roofcap--p3" d="M572 330 A73 60 0 0 1 718 330 Z"/>
+            <g class="aicity__windows" data-cols="3" data-rows="4"></g>
+            <g class="aicity__sign" transform="translate(645,378)">
+              <rect class="aicity__signplate" x="-42" y="-25" width="84" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🎮</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">PET</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="626" y="464" width="38" height="76" rx="10"/>
+              <rect class="aicity__doorlight" x="628" y="470" width="34" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="628" y="470" width="17" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="645" y="470" width="17" height="70"/>
+            </g>
+          </g>
+
+          <!-- ============ MUSIC ============ -->
+          <g class="aicity__building" data-building="music" data-x="740" data-top="250" data-w="160" data-h="290" data-sign-y="310" tabindex="0" role="button" aria-label="Music binası — daxil olmaq üçün klikləyin, musiqi yaratma otağı">
+            <ellipse class="aicity__shadow" cx="820" cy="544" rx="90" ry="10"/>
+            <rect class="aicity__glow aicity__glow--p2" x="740" y="250" width="160" height="290" rx="10" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p2" x="740" y="250" width="160" height="290" rx="10" fill="url(#gradP2)"/>
+            <g class="aicity__eq">
+              <rect x="750" y="222" width="10" height="28"/><rect x="766" y="206" width="10" height="44"/>
+              <rect x="782" y="192" width="10" height="58"/><rect x="798" y="200" width="10" height="50"/>
+              <rect x="814" y="214" width="10" height="36"/><rect x="830" y="196" width="10" height="54"/>
+              <rect x="846" y="210" width="10" height="40"/><rect x="862" y="224" width="10" height="26"/>
+              <rect x="878" y="230" width="10" height="20"/>
+            </g>
+            <g class="aicity__windows" data-cols="4" data-rows="5"></g>
+            <g class="aicity__sign" transform="translate(820,310)">
+              <rect class="aicity__signplate" x="-48" y="-25" width="96" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🎵</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">MUSIC</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="801" y="464" width="38" height="76" rx="4"/>
+              <rect class="aicity__doorlight" x="803" y="470" width="34" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="803" y="470" width="17" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="820" y="470" width="17" height="70"/>
+            </g>
+          </g>
+
+          <!-- ============ ART ============ -->
+          <g class="aicity__building" data-building="art" data-x="920" data-top="280" data-w="175" data-h="260" data-sign-y="335" tabindex="0" role="button" aria-label="Art binası — daxil olmaq üçün klikləyin, rəqəmsal sənət emalatxanası">
+            <ellipse class="aicity__shadow" cx="1007.5" cy="544" rx="95" ry="10"/>
+            <rect class="aicity__glow aicity__glow--p3" x="920" y="280" width="175" height="260" rx="10" filter="url(#cityGlow)"/>
+            <rect class="aicity__body aicity__body--p3" x="920" y="280" width="175" height="260" rx="10" fill="url(#gradP3)"/>
+            <rect class="aicity__frame" x="932" y="256" width="151" height="26" rx="5"/>
+            <line class="aicity__frame-mark" x1="944" y1="256" x2="944" y2="282"/>
+            <line class="aicity__frame-mark" x1="971" y1="256" x2="971" y2="282"/>
+            <line class="aicity__frame-mark" x1="998" y1="256" x2="998" y2="282"/>
+            <line class="aicity__frame-mark" x1="1025" y1="256" x2="1025" y2="282"/>
+            <line class="aicity__frame-mark" x1="1052" y1="256" x2="1052" y2="282"/>
+            <line class="aicity__frame-mark" x1="1071" y1="256" x2="1071" y2="282"/>
+            <g class="aicity__windows" data-cols="4" data-rows="4"></g>
+            <g class="aicity__sign" transform="translate(1007.5,335)">
+              <rect class="aicity__signplate" x="-40" y="-25" width="80" height="42" rx="13"/>
+              <text class="aicity__signicon" x="0" y="-3" text-anchor="middle">🎨</text>
+              <text class="aicity__signlabel" x="0" y="15" text-anchor="middle">ART</text>
+            </g>
+            <g class="aicity__door">
+              <rect class="aicity__doorframe" x="988.5" y="464" width="38" height="76" rx="4"/>
+              <rect class="aicity__doorlight" x="990.5" y="470" width="34" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--l" x="990.5" y="470" width="17" height="70"/>
+              <rect class="aicity__doorpanel aicity__doorpanel--r" x="1007.5" y="470" width="17" height="70"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="aicity__hint" id="aicityHint">
+          <span class="aicity__hint-dot"></span> Bir binaya klikləyərək qapını aç
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HAVA DURUMU ================= -->
+  <section class="section section--tight weather-sec" id="weather">
+    <div class="wrap">
+      <div class="section__eyebrow">Canlı Məlumat</div>
+      <h2 class="section__title reveal">Azərbaycanda <span class="grad-text">hava durumu</span></h2>
+      <p class="section__sub reveal">Şəhər seç — anlıq temperatur, nəmlik və külək məlumatını real vaxt rejimində gör.</p>
+
+      <div class="weather reveal">
+        <div class="weather__controls">
+          <div class="citypick" id="cityPick">
+            <button type="button" class="citypick__btn" id="cityPickBtn" aria-haspopup="listbox" aria-expanded="false">
+              <svg class="citypick__pin" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span class="citypick__val" id="cityPickVal">Bakı</span>
+              <svg class="citypick__chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="citypick__list" id="cityPickList" role="listbox">
+              <li role="option" data-value="baku" class="citypick__opt is-selected">Bakı</li>
+              <li role="option" data-value="ganja" class="citypick__opt">Gəncə</li>
+              <li role="option" data-value="sumgait" class="citypick__opt">Sumqayıt</li>
+              <li role="option" data-value="sheki" class="citypick__opt">Şəki</li>
+              <li role="option" data-value="lankaran" class="citypick__opt">Lənkəran</li>
+              <li role="option" data-value="nakhchivan" class="citypick__opt">Naxçıvan</li>
+              <li role="option" data-value="gabala" class="citypick__opt">Qəbələ</li>
+              <li role="option" data-value="guba" class="citypick__opt">Quba</li>
+              <li role="option" data-value="mingachevir" class="citypick__opt">Mingəçevir</li>
+              <li role="option" data-value="shirvan" class="citypick__opt">Şirvan</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="weather__card" id="weatherCard">
+          <div class="weather__ambient" id="weatherAmbient" aria-hidden="true"></div>
+
+          <div class="weather__skeleton" id="weatherLoading">
+            <div class="weather__skeleton-main">
+              <span class="sk sk--icon"></span>
+              <div class="weather__skeleton-lines">
+                <span class="sk sk--temp"></span>
+                <span class="sk sk--city"></span>
+                <span class="sk sk--desc"></span>
+              </div>
+            </div>
+            <div class="weather__skeleton-grid">
+              <span class="sk sk--stat"></span><span class="sk sk--stat"></span>
+              <span class="sk sk--stat"></span><span class="sk sk--stat"></span>
+            </div>
+          </div>
+
+          <div class="weather__body" id="weatherBody" hidden>
+            <div class="weather__main">
+              <div class="weather__icon" id="weatherIcon"></div>
+              <div class="weather__temp-wrap">
+                <div class="weather__temp-row">
+                  <span class="weather__temp" id="weatherTemp" data-val="0">--</span><span class="weather__temp-unit">°C</span>
+                </div>
+                <span class="weather__city" id="weatherCity">—</span>
+                <span class="weather__desc" id="weatherDesc">—</span>
+              </div>
+            </div>
+            <div class="weather__grid">
+              <div class="weather__stat">
+                <span class="weather__stat-label">Hiss olunan</span>
+                <span class="weather__stat-val" id="weatherFeels">--°</span>
+              </div>
+              <div class="weather__stat">
+                <span class="weather__stat-label">Nəmlik</span>
+                <span class="weather__stat-val" id="weatherHumidity">--%</span>
+              </div>
+              <div class="weather__stat">
+                <span class="weather__stat-label">Külək</span>
+                <span class="weather__stat-val" id="weatherWind">-- km/saat</span>
+              </div>
+              <div class="weather__stat">
+                <span class="weather__stat-label">Yenilənib</span>
+                <span class="weather__stat-val" id="weatherUpdated">--:--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="weather__error" id="weatherError" hidden>
+            Hava məlumatı əldə olunmadı. Bir az sonra yenidən cəhd et.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section__eyebrow">Xüsusiyyətlər</div>
+      <h2 class="section__title reveal">Nə edə <span class="grad-text">bilər?</span></h2>
+      <p class="section__sub reveal">
+        Allote AI sadəcə sual-cavab vermir — düşünür, yazır, xatırlayır və səninlə birgə inkişaf edir.
+        Aşağıda ən çox istifadə olunan altı əsas imkanı tapa bilərsən.
+      </p>
+
+      <div class="bento">
+        <article class="bcard bcard--wide reveal">
+          <div class="bcard__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H7l-3 3V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <h3>Canlı Söhbət</h3>
+          <p>
+            Sualını yaz, saniyələr içində təbii və məzmunlu cavab al. Allote mövzunu itirmir,
+            əvvəlki mesajları xatırlayır və söhbəti insan kimi davam etdirir — rəsmi sənəd
+            oxuyurmuş kimi deyil, dost söhbəti kimi.
+          </p>
+          <span class="bcard__tag">real vaxt</span>
+        </article>
+
+        <article class="bcard reveal">
+          <div class="bcard__icon"><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4.2 4 4.2 4M15.5 8l4.2 4-4.2 4M13.2 5.5l-2.4 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Proqramçı Rejimi</h3>
+          <p>
+            Funksiyadan tam layihəyə qədər kod yaz, xətaları tap və izah al —
+            sintaksis rənglənməsi və səliqəli formatlama ilə.
+          </p>
+          <span class="bcard__tag">dev mode</span>
+        </article>
+
+        <article class="bcard reveal">
+          <div class="bcard__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Yaddaş Paneli</h3>
+          <p>
+            Allote səninlə bağlı vacib detalları — adətlərini, üslubunu, davam edən
+            işlərini — yadda saxlayır və növbəti söhbətlərdə bundan istifadə edir.
+          </p>
+          <span class="bcard__tag">fərdiləşmə</span>
+        </article>
+
+        <article class="bcard reveal">
+          <div class="bcard__icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Fərdi Temalar</h3>
+          <p>
+            Dark, Light, Aurora və Soft — dörd fərqli görünüşdən özünə uyğun
+            olanı seç, interfeysi öz zövqünə görə qur.
+          </p>
+          <span class="bcard__tag">4 tema</span>
+        </article>
+
+        <article class="bcard bcard--wide reveal">
+          <div class="bcard__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5 5.6 4h12.8L20 8.5M4 8.5h16M4 8.5 4.9 19a1.6 1.6 0 0 0 1.6 1.5h11a1.6 1.6 0 0 0 1.6-1.5l.9-10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Market &amp; Alloteium</h3>
+          <p>
+            Söhbət etdikcə öz valyutanı — Alloteium-u — qazan, market bölməsindən
+            paketlər al və gündəlik hədiyyələrdən yararlan. Promokodlar aktivləşdir,
+            Bəxt Çarxını çevir, mükafatını topla.
+          </p>
+          <span class="bcard__tag">oyunlaşdırma</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section section--tight" id="how">
+    <div class="wrap">
+      <div class="section__eyebrow">Başlanğıc</div>
+      <h2 class="section__title reveal">3 addımda <span class="grad-text">başla</span></h2>
+      <p class="section__sub reveal">Qeydiyyatdan tutmuş ilk cavaba qədər cəmi bir neçə saniyə çəkir.</p>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num">01</div>
+          <h3>Qeydiyyatdan keç</h3>
+          <p>Bir kliklə hesab yarat və şəxsi profilini qur — heç bir mürəkkəb addım yoxdur.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">02</div>
+          <h3>Sualını və ya tapşırığını yaz</h3>
+          <p>İstər sadə sual, istər mürəkkəb kod tapşırığı — Allote səninlə eyni dildə danışır.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">03</div>
+          <h3>Nəticəni al, inkişaf et</h3>
+          <p>Cavabını al, mükafat qazan, yaddaş panelini zənginləşdir və hər dəfə daha dəqiq xidmət gör.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE / GAMIFICATION ================= -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section__eyebrow">Təcrübə</div>
+      <h2 class="section__title reveal">Sadəcə köməkçi deyil — <span class="grad-text">bir təcrübə</span></h2>
+      <p class="section__sub reveal">
+        Allote AI-da hər söhbət dəyər yaradır. Aktivliyin mükafatlanır, irəliləyişin görünür.
+      </p>
+
+      <div class="exp">
+        <div class="exp__list">
+          <div class="exp__item reveal">
+            <div class="exp__ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5 5.6 4h12.8L20 8.5M4 8.5h16M4 8.5 4.9 19a1.6 1.6 0 0 0 1.6 1.5h11a1.6 1.6 0 0 0 1.6-1.5l.9-10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <h4>Alloteium qazan</h4>
+              <p>Hər aktiv söhbət səni Alloteium-a — platformanın öz valyutasına — yaxınlaşdırır.</p>
+            </div>
+          </div>
+          <div class="exp__item reveal">
+            <div class="exp__ico"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.9 6.3.7-4.7 4.4 1.3 6.4L12 17.6 6.4 20.4l1.3-6.4-4.7-4.4 6.3-.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div>
+              <h4>Promokod &amp; Bəxt Çarxı</h4>
+              <p>Gündəlik promokodları aktivləşdir, çarxı çevir, sürprizlərlə balansını artır.</p>
+            </div>
+          </div>
+          <div class="exp__item reveal">
+            <div class="exp__ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 1.6.7 2.9 1.6 3.9-.9.6-1.6 1.7-1.6 3.1a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5c0-1.4-.7-2.5-1.6-3.1.9-1 1.6-2.3 1.6-3.9A5.5 5.5 0 0 0 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div>
+              <h4>Uzunmüddətli yaddaş</h4>
+              <p>Vacib məlumatların yadda qalır, hər dəfə əvvəldən izah etməyinə ehtiyac qalmır.</p>
+            </div>
+          </div>
+          <div class="exp__item reveal">
+            <div class="exp__ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <div>
+              <h4>Öz görünüşünü seç</h4>
+              <p>4 tema arasından seç, interfeysi öz ovqatına uyğunlaşdır.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp__visual reveal">
+          <div class="panel">
+            <div class="panel__head">
+              <span>Profil Statusu</span>
+              <span class="panel__coin"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.2c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.6c0 2.2-5 1.3-5 3.6 0 1 1.1 1.7 2.5 1.7s2.5-.7 2.5-1.7M12 6.4v1.1M12 16.5v1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2 480</span>
+            </div>
+            <div class="panel__wheel">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+                <path d="M60 60 L60 4 A56 56 0 0 1 108.5 32 Z" fill="rgba(124,92,255,.35)"/>
+                <path d="M60 60 L108.5 32 A56 56 0 0 1 108.5 88 Z" fill="rgba(0,224,198,.3)"/>
+                <path d="M60 60 L108.5 88 A56 56 0 0 1 60 116 Z" fill="rgba(255,122,69,.32)"/>
+                <path d="M60 60 L60 116 A56 56 0 0 1 11.5 88 Z" fill="rgba(124,92,255,.22)"/>
+                <path d="M60 60 L11.5 88 A56 56 0 0 1 11.5 32 Z" fill="rgba(0,224,198,.2)"/>
+                <path d="M60 60 L11.5 32 A56 56 0 0 1 60 4 Z" fill="rgba(255,122,69,.2)"/>
+                <circle cx="60" cy="60" r="10" fill="#0d0f1c" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="panel__row"><span>Aktiv tema</span><span>Aurora</span></div>
+            <div class="panel__row"><span>Bugünkü promokod</span><span class="badge-mini">aktivdir</span></div>
+            <div class="panel__row"><span>Yaddaş qeydləri</span><span>37 element</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOUNDER / YARADICI ================= -->
+  <section class="section founder-sec" id="founder">
+    <div class="wrap">
+      <div class="section__eyebrow">Yaradıcı</div>
+      <h2 class="section__title reveal">Allote AI-nin arxasında <span class="grad-text">kim dayanır?</span></h2>
+      <p class="section__sub reveal">
+        Bir ideya, minlərlə sətir kod və Azərbaycan dilinə olan sevgi — Allote AI-nin hekayəsi
+        bir nəfərdən başladı.
+      </p>
+
+      <div class="founder">
+        <div class="founder__gallery reveal">
+          <div class="founder__glow" aria-hidden="true"></div>
+          <div class="founder__frame founder__frame--main">
+            <img src="ResulIMG/founder-3.jpg" alt="Rəsul Bayramov — Bakı gecə mənzərəsi fonunda" loading="lazy">
+            <span class="founder__badge">
+              <span class="founder__badge-dot"></span> Yaradıcı &amp; Developer
+            </span>
+          </div>
+          <div class="founder__frame founder__frame--a">
+            <img src="ResulIMG/founder-1.jpeg" alt="Rəsul Bayramov portret" loading="lazy">
+          </div>
+          <div class="founder__frame founder__frame--b">
+            <img src="ResulIMG/founder-2.jpg" alt="Rəsul Bayramov güzgü otağında" loading="lazy">
+          </div>
+          <div class="founder__frame founder__frame--c">
+            <img src="ResulIMG/founder-4.png" alt="Rəsul Bayramov qara-ağ portret" loading="lazy">
+          </div>
+          <div class="founder__ring" aria-hidden="true"></div>
+        </div>
+
+        <div class="founder__bio reveal">
+          <span class="founder__tag">
+            <span class="founder__tag-dot"></span>Tanış ol
+          </span>
+          <h3 class="founder__name">Rəsul <span class="grad-text">Bayramov</span></h3>
+          <p class="founder__role">Allote AI-nin qurucusu və proqram təminatı mühəndisi</p>
+
+          <p class="founder__text">
+            Rəsul Bayramov — Azərbaycan dilində tam funksional, təbii danışan süni intellekt
+            köməkçisi yaratmaq ideyasının müəllifi və Allote AI layihəsinin arxasında duran
+            yeganə şəxsdir. Məqsədi sadədir: Azərbaycan istifadəçilərinə tərcümə itkisi
+            olmadan, doğma dildə düşünən, öyrənən və inkişaf edən bir AI təqdim etmək.
+            Konseptdən interfeysə, arxitekturadan yaddaş sisteminə qədər Allote AI-nin hər
+            detalı onun əl işidir.
+          </p>
+
+          <div class="founder__stats">
+            <div class="founder__stat">
+              <span class="founder__stat-label">Ad Soyad</span>
+              <span class="founder__stat-val">Rəsul Bayramov</span>
+            </div>
+            <div class="founder__stat">
+              <span class="founder__stat-label">Yaş</span>
+              <span class="founder__stat-val">20</span>
+            </div>
+            <div class="founder__stat">
+              <span class="founder__stat-label">Doğum tarixi</span>
+              <span class="founder__stat-val">22.03.2006</span>
+            </div>
+            <div class="founder__stat">
+              <span class="founder__stat-label">Rol</span>
+              <span class="founder__stat-val">Founder &amp; Developer</span>
+            </div>
+          </div>
+
+          <blockquote class="founder__quote">
+            “Süni intellekt hər kəs üçün əlçatan olmalıdır — öz dilində, öz üslubunda.”
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta__box reveal">
+        <h2>İndi başla — <span class="grad-text">pulsuz</span></h2>
+        <p>Qeydiyyat saniyələr çəkir. Bir kliklə Allote AI dünyasına qoşul və ana dilində danışan süni intellektin fərqini hiss et.</p>
+        <a href="index.html" class="btn btn--primary">
+          Allote AI-ya keç
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="cta__note">kredit kartı tələb olunmur · dərhal aktivləşir</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#home" class="nav__brand">
+          <img src="menu.jpg" alt="Allote AI loqo" class="nav__logo">
+          <span class="nav__title">Allote <em>AI</em></span>
+        </a>
+        <p>Azərbaycan dilində danışan, düşünən və inkişaf edən süni intellekt köməkçisi. Söhbətdən koda, yaddaşdan mükafatlara — hər şey bir yerdə.</p>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h5>Naviqasiya</h5>
+          <a href="#home">Ana Səhifə</a>
+          <a href="#weather">Hava</a>
+          <a href="#features">Xüsusiyyətlər</a>
+          <a href="#how">Necə işləyir</a>
+          <a href="#experience">Təcrübə</a>
+          <a href="#founder">Yaradıcı</a>
+        </div>
+        <div class="footer__col">
+          <h5>Platforma</h5>
+          <a href="index.html">Allote AI-ya keç</a>
+          <a href="#features">Market &amp; Alloteium</a>
+          <a href="#features">Yaddaş Paneli</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Allote AI. Bütün hüquqlar qorunur.</span>
+      <span class="footer__made">Azərbaycanda <b>♥</b> ilə hazırlanıb</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AI ŞƏHƏRİ — BİNA MODALI ================= -->
+<div class="citymodal" id="cityModal" aria-hidden="true">
+  <div class="citymodal__backdrop" id="cityModalBackdrop"></div>
+  <div class="citymodal__panel" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+    <button class="citymodal__close" id="cityModalClose" aria-label="Bağla">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="citymodal__head">
+      <div class="citymodal__icon" id="cityModalIcon">🏢</div>
+      <span class="citymodal__tag" id="cityModalTag">Söhbət Qülləsi</span>
+    </div>
+    <h3 class="citymodal__title" id="cityModalTitle">Chat</h3>
+    <p class="citymodal__desc" id="cityModalDesc"></p>
+    <ul class="citymodal__list" id="cityModalList"></ul>
+    <div class="citymodal__actions">
+      <a href="index.html" class="btn btn--primary" id="cityModalCta">Daxil ol</a>
+      <button class="btn btn--ghost" id="cityModalBack">Şəhərə qayıt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ARXA FON MUSİQİSİ ================= -->
+<audio id="bgMusic" src="Allote_AI.mp3" loop preload="auto"></audio>
+
+<script src="game.js"></script>
+<script src="Home.js"></script>
+</body>
+</html>
